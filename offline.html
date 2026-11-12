@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c2410c">
+  <title>Offline — Religion &amp; Mantras</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .offline-wrap { max-width: 32rem; margin: 0 auto; text-align: center; padding: 4rem 1.25rem; }
+    .offline-emoji { font-size: 3rem; line-height: 1; margin-bottom: 1rem; }
+    .offline-retry {
+      font: inherit; font-weight: 700; cursor: pointer; margin-top: 1.5rem;
+      padding: 0.65rem 1.4rem; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--accent); color: #fff; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <main class="offline-wrap">
+    <div class="offline-emoji" aria-hidden="true">🕉️</div>
+    <h1>You're offline</h1>
+    <p style="color:var(--text-muted)">
+      તમે હાલ ઓફલાઇન છો. ઇન્ટરનેટ કનેક્શન તપાસો.<br>
+      आप अभी ऑफ़लाइन हैं. कृपया अपना इंटरनेट कनेक्शन जाँचें.<br>
+      Please check your internet connection and try again.
+    </p>
+    <button class="offline-retry" onclick="location.reload()">Retry</button>
+  </main>
+</body>
+</html>
