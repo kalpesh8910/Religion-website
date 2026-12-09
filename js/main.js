@@ -553,6 +553,16 @@
       return I().getLang();
     }
 
+    // The "Verse language" dropdown selects the DISPLAY language for the
+    // mantra list + detail (it no longer filters the list). All verses show.
+    function verseLang() {
+      var v = filterLang ? filterLang.value : "";
+      if (v === "Gujarati") return "gu";
+      if (v === "Hindi") return "hi";
+      if (v === "English") return "en";
+      return lang();
+    }
+
     function showList() {
       detailPanel.hidden = true;
       listPanel.hidden = false;
@@ -569,7 +579,7 @@
         return;
       }
       var m = mantras[idx];
-      var L = lang();
+      var L = verseLang();
       listPanel.hidden = true;
       if (listHint) listHint.hidden = true;
       detailPanel.hidden = false;
@@ -657,14 +667,9 @@
     }
 
     function renderList() {
-      var L = lang();
-      var rVal = filterRel ? filterRel.value : "";
-      var lVal = filterLang ? filterLang.value : "";
-      var filtered = mantras.filter(function (m) {
-        if (rVal && m.religion !== rVal) return false;
-        if (lVal && m.language !== lVal) return false;
-        return true;
-      });
+      var L = verseLang();
+      // Show every mantra; the dropdown now only sets the display language.
+      var filtered = mantras;
 
       listEl.innerHTML = "";
       if (filtered.length === 0) {

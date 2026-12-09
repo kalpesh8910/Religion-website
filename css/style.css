@@ -1371,6 +1371,38 @@ code {
   display: none;
 }
 
+/* "More tabs" chevron cue (hidden by default; shown on mobile when the
+   bar overflows to the right). */
+.tabbar-scroll-cue {
+  display: none;
+  position: fixed;
+  right: 6px;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 82;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(90, 55, 20, 0.45);
+  cursor: pointer;
+}
+
+.tabbar-scroll-cue svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+@keyframes tabCueNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
 .has-tabbar {
   /* Keep content clear of the fixed bar + the phone's home indicator. */
   --tabbar-h: 4rem;
@@ -1384,14 +1416,45 @@ code {
     bottom: 0;
     z-index: 80;
     display: flex;
-    justify-content: space-around;
+    justify-content: flex-start;
     align-items: stretch;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 0.15rem;
     padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(180deg, rgba(255, 252, 245, 0.97), rgba(255, 244, 228, 0.99));
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     box-shadow: 0 -4px 22px rgba(90, 55, 20, 0.1);
+  }
+
+  .app-tabbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Edge fade: signals there are more tabs to scroll to. Toggled from JS
+     only when the bar actually overflows. */
+  .app-tabbar.tabbar-more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .app-tabbar.tabbar-more-left {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px);
+    mask-image: linear-gradient(to right, transparent 0, #000 34px);
+  }
+
+  .app-tabbar.tabbar-more-left.tabbar-more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+  }
+
+  .tabbar-scroll-cue.is-visible {
+    display: inline-flex;
+    animation: tabCueNudge 1.3s ease-in-out 3;
   }
 
   .has-tabbar main {
@@ -1404,14 +1467,15 @@ code {
 }
 
 .app-tab {
-  flex: 1 1 0;
+  flex: 0 0 auto;
+  width: max-content;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.15rem;
-  padding: 0.3rem 0.1rem;
-  min-width: 0;
+  padding: 0.3rem 0.7rem;
+  min-width: 3.25rem;
   text-decoration: none;
   color: var(--text-muted);
   font-size: 0.7rem;
@@ -1428,9 +1492,6 @@ code {
 
 .app-tab-label {
   line-height: 1.1;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -1441,11 +1502,12 @@ code {
 }
 
 .app-tab[aria-current="page"] {
-  color: var(--accent);
+  color: #fff;
+  background: var(--accent);
 }
 
 .app-tab[aria-current="page"] svg {
-  filter: drop-shadow(0 2px 4px rgba(194, 65, 12, 0.25));
+  filter: none;
 }
 
 /* Install banner — sits just above the tab bar when installable. */
@@ -1564,4 +1626,84 @@ code {
   .logo {
     font-size: 1.15rem;
   }
+}
+
+/* Hide the Netlify-injected "Powered by Netlify" badge */
+#nl-badge-frame,
+.nl-badge-frame,
+iframe[id*="nl-badge"],
+iframe[class*="nl-badge"] {
+  display: none !important;
+}
+
+/* Navigation now lives in the bottom app bar — hide the top hamburger menu */
+.mobile-menu-btn {
+  display: none !important;
+}
+
+/* ---- Home: tagline, hero banner, about ------------------------------ */
+.jay-girnari {
+  margin: 0 0 0.85rem;
+  text-align: right;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+.home-banner {
+  margin: 0 0 1.5rem;
+  padding: 1.9rem 1.25rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent-soft-deep));
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+}
+
+.home-banner-title {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.home-banner-welcome {
+  margin: 0.4rem 0 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4.5vw, 2rem);
+  line-height: 1.3;
+}
+
+.home-banner-sub {
+  margin: 1rem auto 0;
+  max-width: 44rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-banner-chant {
+  margin: 1.1rem 0 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.home-about {
+  margin: 0 0 1.5rem;
+}
+
+.home-about-sub {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.home-about-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
