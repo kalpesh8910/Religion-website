@@ -1644,7 +1644,7 @@ iframe[class*="nl-badge"] {
 /* ---- Home: tagline, hero banner, about ------------------------------ */
 .jay-girnari {
   margin: 0 0 0.85rem;
-  text-align: right;
+  text-align: center;
   color: var(--accent);
   font-weight: 700;
   font-size: 1.3rem;
