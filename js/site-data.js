@@ -719,8 +719,8 @@ window.SITE_DATA = {
         { role: "Father", role_gu: "પિતા", value: "Atri Rishi", value_gu: "અત્રી ઋષિ" },
         { role: "Mother", role_gu: "માતા", value: "Anasuya", value_gu: "અનસોયા માતા" },
         { role: "Brothers", role_gu: "ભાઈ", value: "Chandra and Dattatreya", value_gu: "ચંદ્ર અને દત્ત મહારાજ" },
-        { role: "Wife", role_gu: "પત્ની", value: "Kanjari Devi (Kandali Devi)", value_gu: "કંજરી દેવી(કંદલી દેવી)" },
-        { role: "Father-in-law", role_gu: "સસરા", value: "Ambarisha Rishi", value_gu: "અંબરીષ રૂષિ" },
+        { role: "Wife", role_gu: "પત્ની", value: "Kandali Devi", value_gu: "કંદલી દેવી" },
+        { role: "Father-in-law", role_gu: "સસરા", value: "Aurva Rishi", value_gu: "ઔર્વ ઋષિ" },
         { role: "Mother-in-law", role_gu: "સાસુ", value: "-", value_gu: "-" }
       ]
     },
@@ -1161,6 +1161,41 @@ window.SITE_DATA = {
         "મુખ્ય પાત્રો અને તેમની પત્નીઓના નામ:\n૧. શ્રી રામની પત્ની : સીતા\n૨. લક્ષ્મણ પત્ની : ઉર્મિલા\n૩. ભરત પત્ની : માંડવી\n૪. શત્રુઘ્ન પત્ની : શ્રુતકીર્તિ\n૫. રાજા જનકની પત્ની : સુનયના\n૬. વશિષ્ઠની પત્ની : અરુંધતી\n૭. દશરથ પત્ની : કૌસલ્યા, કૈકેયી, સુમિત્રા\n૮. રાવણની પત્ની : મંદોદરી\n૯. વિભીષણ પત્ની : શર્મા (સરમા)\n૧૦. મેઘનાદના પત્ની : સુલોચના\n૧૧. કુંભકર્ણ પત્ની : વજ્ર\n૧૨. બાલી પત્ની : તારા\n૧૩. સુગ્રીવ પત્ની : રૂમા\n૧૪. પ્રેમ (પુરૂરવા) પત્ની : ઉરુવશી\n૧૫. કુશ પત્ની : નાગક કુમુદીન\n૧૬. ઋષ્યશ્રૃંગા પત્ની : શાંતા\n૧૭. અત્રિ ઋષિ પત્ની : અનસૂયા\n૧૮. વિશ્રવા ઋષિ પત્ની : કૈકસી\n૧૯. સુમાલી પત્ની : કેતુમતી",
       details_hi:
         "मुख्य पात्र और उनकी पत्नियों के नाम:\n१. श्री राम की पत्नी : सीता\n२. लक्ष्मण पत्नी : उर्मिला\n३. भरत पत्नी : मांडवी\n४. शत्रुघ्न पत्नी : श्रुतकीर्ति\n५. राजा जनक की पत्नी : सुनयना\n६. वशिष्ठ की पत्नी : अरुंधति\n७. दशरथ पत्नी : कौशल्या, कैकेयी, सुमित्रा\n८. रावण की पत्नी : मंदोदरी\n९. विभीषण पत्नी : सरमा\n१०. मेघनाद की पत्नी : सुलोचना\n११. कुंभकर्ण पत्नी : वज्र\n१२. बाली पत्नी : तारा\n१३. सुग्रीव पत्नी : रूमा\n१४. पुरूरवा (प्रेम) की पत्नी : उर्वशी\n१५. कुश की पत्नी : नागक कुमुदिनी\n१६. ऋष्यश्रृंग की पत्नी : शांता\n१७. अत्रि ऋषि की पत्नी : अनसूया\n१८. विश्रवा ऋषि की पत्नी : कैकसी\n१९. सुमाली की पत्नी : केतुमती"
+    },
+    {
+      id: "sarayu-nadi",
+      name: "Sarayu River",
+      name_gu: "સરયૂ નદી",
+      relations: [
+        { role: "Father", role_gu: "પિતા", value: "Maharshi Vasishtha", value_gu: "મહર્ષિ વસિષ્ઠ" },
+        { role: "Mother", role_gu: "માતા", value: "Mata Arundhati", value_gu: "માતા અરુંધતી" }
+      ]
+    },
+    {
+      id: "vishwakarma",
+      name: "Vishwakarma",
+      name_gu: "વિશ્વકર્મા",
+      relations: [
+        { role: "Wife", role_gu: "પત્ની", value: "Vrochana Devi", value_gu: "વ્રોચના દેવી" }
+      ]
+    },
+    {
+      id: "mansa-devi",
+      name: "Mansa Devi",
+      name_gu: "મનસા દેવી",
+      relations: [
+        { role: "Husband", role_gu: "પતિ", value: "Jaratkaru Rishi", value_gu: "જરત્કારુ ઋષિ" },
+        { role: "Son", role_gu: "પુત્ર", value: "Astika Muni", value_gu: "આસ્તિક મુનિ" }
+      ]
+    },
+    {
+      id: "shravan",
+      name: "Shravan",
+      name_gu: "શ્રવણ",
+      relations: [
+        { role: "Father", role_gu: "પિતા", value: "Shantanu", value_gu: "શાંતનુ" },
+        { role: "Mother", role_gu: "માતા", value: "Santu", value_gu: "સંતુ" }
+      ]
     }
   ]
 };
