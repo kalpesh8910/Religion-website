@@ -20,9 +20,9 @@
   <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 </head>
 <body>
-  <div id="app-splash" style="position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:#f6ead8;transition:opacity .4s ease;">
-    <p style="margin:0;font-family:'Noto Sans Gujarati',system-ui,sans-serif;font-size:2rem;font-weight:700;color:#c2410c;">જય ગિરનારી 🙏</p>
-    <img src="icon/icon-512.png" alt="" width="160" height="160" style="width:160px;height:160px;">
+  <div id="app-splash" style="position:fixed;inset:0;z-index:9999;display:none;background:#f6ead8;transition:opacity .4s ease;">
+    <p id="app-splash-text" style="position:absolute;left:0;right:0;bottom:calc(50% + 88px);margin:0;text-align:center;font-family:'Noto Sans Gujarati',system-ui,sans-serif;font-size:2rem;font-weight:700;color:#c2410c;opacity:0;transition:opacity .35s ease;">જય ગિરનારી 🙏</p>
+    <img src="icon/icon-512.png" alt="" width="128" height="128" style="position:absolute;left:50%;top:50%;width:128px;height:128px;transform:translate(-50%,-50%);">
   </div>
   <script>
     /* Welcome screen: only in the installed app, once per launch */
@@ -32,7 +32,8 @@
       try { seen = sessionStorage.getItem("splashSeen") === "1"; sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
       var el = document.getElementById("app-splash");
       if (!standalone || seen || !el) { if (el) el.parentNode.removeChild(el); return; }
-      el.style.display = "flex";
+      el.style.display = "block";
+      requestAnimationFrame(function () { var t = document.getElementById("app-splash-text"); if (t) t.style.opacity = "1"; });
       /* Say "Jay Girnari" with the phone's voice; if the phone blocks it, say it on the first tap */
       (function () {
         if (!("speechSynthesis" in window)) return;
