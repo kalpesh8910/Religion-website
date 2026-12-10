@@ -20,6 +20,25 @@
   <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 </head>
 <body>
+  <div id="app-splash" style="position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;background:#f6ead8;transition:opacity .4s ease;">
+    <p style="margin:0;font-family:'Noto Sans Gujarati',system-ui,sans-serif;font-size:2rem;font-weight:700;color:#c2410c;">જય ગિરનારી 🙏</p>
+    <img src="icon/icon-512.png" alt="" width="160" height="160" style="width:160px;height:160px;">
+  </div>
+  <script>
+    /* Welcome screen: only in the installed app, once per launch */
+    (function () {
+      var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      var seen = false;
+      try { seen = sessionStorage.getItem("splashSeen") === "1"; sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
+      var el = document.getElementById("app-splash");
+      if (!standalone || seen || !el) { if (el) el.parentNode.removeChild(el); return; }
+      el.style.display = "flex";
+      setTimeout(function () {
+        el.style.opacity = "0";
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+      }, 1500);
+    })();
+  </script>
   <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">

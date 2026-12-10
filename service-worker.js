@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v15";
+var CACHE = "religion-v16";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
