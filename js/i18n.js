@@ -5,6 +5,16 @@
 
   var DICT = {
     en: {
+      nav_dharm_vahivato: "Dharam na vahivato",
+      doc_title_dharm_vahivato: "Dharam na vahivato — Religion & Mantras",
+      meta_dharm_vahivato: "Traditional religious practices and customs.",
+      dharm_vahivato_h1: "Dharam na vahivato",
+      dv_dwarka_title: "🌸 Going to Dwarka:",
+      dv_dwarka_text: "If you wish to go to Dwarka, you must first take darshan of Mool Dwarka, and then chant the mantras of all those listed below — only then is there true well-being (kalyan).",
+      dv_dwarka_1: "1. Hanumanji",
+      dv_dwarka_2: "2. Makardhwaj",
+      dv_dwarka_3: "3. Siddhidatri",
+      dv_dwarka_4: "4. Mahakal Ratri",
       skip_link: "Skip to content",
       nav_main: "Main",
       logo: "Religion & Mantras",
@@ -703,6 +713,16 @@
       vishnu_24_avatars_24: "24. Venkateshwar"
     },
     gu: {
+      nav_dharm_vahivato: "ધર્મના વહીવટો",
+      doc_title_dharm_vahivato: "ધર્મના વહીવટો — ધર્મ અને મંત્ર",
+      meta_dharm_vahivato: "ધર્મના પરંપરાગત વહીવટો અને નિયમો.",
+      dharm_vahivato_h1: "ધર્મના વહીવટો",
+      dv_dwarka_title: "🌸 દ્વારકા જવું હોય તો:",
+      dv_dwarka_text: "દ્વારકા જવું હોય તો પહેલાં મૂળ દ્વારકાનાં દર્શન કરવાં પડે અને ત્યારબાદ નીચે આપેલાં બધાનાં મંત્રો બોલવા પડે, તો જ કલ્યાણ થાય.",
+      dv_dwarka_1: "૧. હનુમાનજી",
+      dv_dwarka_2: "૨. મકરધ્વજ",
+      dv_dwarka_3: "૩. સિદ્ધિદાત્રી",
+      dv_dwarka_4: "૪. મહાકાલ રાત્રિ",
       skip_link: "સામગ્રી પર જાઓ",
       nav_main: "મુખ્ય",
       logo: "ધર્મ અને મંત્ર",
@@ -1401,6 +1421,16 @@
       vishnu_24_avatars_24: "૨૪. વૈકતેશ્વર"
     },
     hi: {
+      nav_dharm_vahivato: "धर्म के वहीवट",
+      doc_title_dharm_vahivato: "धर्म के वहीवट — धर्म और मंत्र",
+      meta_dharm_vahivato: "धर्म के पारंपरिक वहीवट और नियम।",
+      dharm_vahivato_h1: "धर्म के वहीवट",
+      dv_dwarka_title: "🌸 द्वारका जाना हो तो:",
+      dv_dwarka_text: "द्वारका जाना हो तो पहले मूल द्वारका के दर्शन करने पड़ते हैं और उसके बाद नीचे दिए गए सभी के मंत्र बोलने पड़ते हैं, तभी कल्याण होता है।",
+      dv_dwarka_1: "१. हनुमानजी",
+      dv_dwarka_2: "२. मकरध्वज",
+      dv_dwarka_3: "३. सिद्धिदात्री",
+      dv_dwarka_4: "४. महाकाल रात्रि",
       skip_link: "सामग्री पर जाएं",
       nav_main: "मुख्य",
       logo: "धर्म और मंत्र",

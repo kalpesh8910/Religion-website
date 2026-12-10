@@ -18,6 +18,7 @@
     daily:     { en: "Daily",     gu: "રોજનું",      hi: "रोज़" },
     asan:      { en: "Asan",      gu: "આસન",        hi: "आसन" },
     upayo:     { en: "Upayo",     gu: "ઉપાય",       hi: "उपाय" },
+    vahivato:  { en: "Vahivato",  gu: "વહીવટ",       hi: "वहीवट" },
     knowledge: { en: "Knowledge", gu: "જ્ઞાન",       hi: "ज्ञान" },
     profile:   { en: "Profile",   gu: "પ્રોફાઇલ",    hi: "प्रोफ़ाइल" },
     install:   { en: "Install app", gu: "એપ ઇન્સ્ટોલ કરો", hi: "ऐप इंस्टॉल करें" },
@@ -46,6 +47,7 @@
     daily: '<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9h17M8 3v3M16 3v3"/>',
     asan: '<circle cx="12" cy="12" r="2.3"/><path d="M12 3.2c1.9 1.3 2.7 3.5 2 5.6M12 20.8c-1.9-1.3-2.7-3.5-2-5.6M3.2 12c1.3-1.9 3.5-2.7 5.6-2M20.8 12c-1.3 1.9-3.5 2.7-5.6 2"/>',
     upayo: '<path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5 1 1.2 1.1 2h4.6c.1-.8.5-1.5 1.1-2A5.5 5.5 0 0 0 12 3.5z"/>',
+    vahivato: '<path d="M12 3c1.6 2 2.4 3.6 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.4.8-3 2.4-5z"/><path d="M5 14h14l-1.5 4.5a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-1.9-1.5z"/><path d="M12 10.4V14"/>',
     knowledge: '<path d="m12 3 2.2 4.6L19 9l-3.6 3.2L16.4 17 12 14.6 7.6 17l1-4.8L5 9l4.8-1.4z"/>',
     profile: '<circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>'
   };
@@ -56,6 +58,7 @@
     { href: "daily-karvanu.html", key: "daily", icon: "daily" },
     { href: "asan-fulo.html", key: "asan", icon: "asan" },
     { href: "upayo.html", key: "upayo", icon: "upayo" },
+    { href: "dharm-vahivato.html", key: "vahivato", icon: "vahivato" },
     { href: "dharm-knowledge.html", key: "knowledge", icon: "knowledge" },
     { href: "profile.html", key: "profile", icon: "profile" }
   ];
