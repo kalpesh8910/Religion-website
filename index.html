@@ -33,6 +33,40 @@
       var el = document.getElementById("app-splash");
       if (!standalone || seen || !el) { if (el) el.parentNode.removeChild(el); return; }
       el.style.display = "flex";
+      /* Say "Jay Girnari" with the phone's voice; if the phone blocks it, say it on the first tap */
+      (function () {
+        if (!("speechSynthesis" in window)) return;
+        var done = false;
+        function pickVoice() {
+          var vs = window.speechSynthesis.getVoices() || [];
+          function find(p) { for (var i = 0; i < vs.length; i++) { if ((vs[i].lang || "").toLowerCase().indexOf(p) === 0) return vs[i]; } return null; }
+          return find("gu") || find("hi") || null;
+        }
+        function say() {
+          if (done) return;
+          try {
+            var v = pickVoice();
+            var gu = v && (v.lang || "").toLowerCase().indexOf("gu") === 0;
+            var u = new SpeechSynthesisUtterance(gu ? "જય ગિરનારી" : "जय गिरनारी");
+            u.lang = gu ? "gu-IN" : "hi-IN";
+            if (v) u.voice = v;
+            u.rate = 0.9;
+            u.onstart = function () { done = true; };
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+        function onTap() {
+          document.removeEventListener("pointerdown", onTap, true);
+          document.removeEventListener("touchstart", onTap, true);
+          say();
+        }
+        document.addEventListener("pointerdown", onTap, true);
+        document.addEventListener("touchstart", onTap, true);
+        if (window.speechSynthesis.getVoices().length) { say(); }
+        else { window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.onvoiceschanged = null; say(); }; setTimeout(say, 600); }
+        setTimeout(function () { if (done) { document.removeEventListener("pointerdown", onTap, true); document.removeEventListener("touchstart", onTap, true); } }, 1500);
+      })();
       setTimeout(function () {
         el.style.opacity = "0";
         setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
