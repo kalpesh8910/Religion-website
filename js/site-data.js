@@ -1196,6 +1196,17 @@ window.SITE_DATA = {
         { role: "Father", role_gu: "પિતા", value: "Shantanu", value_gu: "શાંતનુ" },
         { role: "Mother", role_gu: "માતા", value: "Santu", value_gu: "સંતુ" }
       ]
+    },
+    {
+      id: "markandeya-rishi",
+      name: "Markandeya Rishi",
+      name_gu: "માર્કંડેય ઋષિ",
+      relations: [
+        { role: "Father", role_gu: "પિતા", value: "Mrikandu Rishi", value_gu: "મૃકંડુ ઋષિ" },
+        { role: "Mother", role_gu: "માતા", value: "Marudmati", value_gu: "મરુદમતી" }
+      ],
+      details: "Markandeya Rishi was born with a destined lifespan of only 16 years. His father was Mrikandu Rishi and his mother was Marudmati.",
+      details_gu: "માર્કંડેય ઋષિ જન્મથી જ ફક્ત ૧૬ (સોળ) વર્ષનું આયુષ્ય લઈને જન્મ્યા હતા.\nતેમના પિતાનું નામ મૃકંડુ ઋષિ અને માતાનું નામ મરુદમતી હતું."
     }
   ]
 };

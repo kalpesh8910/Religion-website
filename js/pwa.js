@@ -59,8 +59,7 @@
     { href: "asan-fulo.html", key: "asan", icon: "asan" },
     { href: "upayo.html", key: "upayo", icon: "upayo" },
     { href: "dharm-vahivato.html", key: "vahivato", icon: "vahivato" },
-    { href: "dharm-knowledge.html", key: "knowledge", icon: "knowledge" },
-    { href: "profile.html", key: "profile", icon: "profile" }
+    { href: "dharm-knowledge.html", key: "knowledge", icon: "knowledge" }
   ];
 
   function currentFile() {
