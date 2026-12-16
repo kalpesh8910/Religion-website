@@ -891,8 +891,8 @@ window.SITE_DATA = {
       name: "Shani Maharaj",
       name_gu: "શનિ મહારાજ",
       relations: [
-        { role: "Father", role_gu: "પિતા", value: "Surya", value_gu: "સૂર્ય" },
-        { role: "Mother", role_gu: "માતા", value: "Chhaya", value_gu: "છાયા" },
+        { role: "Father", role_gu: "પિતા", value: "Surya Dev", value_gu: "સૂર્યદેવ" },
+        { role: "Mother", role_gu: "માતા", value: "Chhaya Devi", value_gu: "છાયા દેવી" },
         {
           role: "Brothers",
           role_gu: "ભાઈ",
@@ -909,10 +909,20 @@ window.SITE_DATA = {
         {
           role: "Wife",
           role_gu: "પત્ની",
-          value: "Damini",
-          value_gu: "દામિની"
+          value: "Dhamini (Manda)",
+          value_gu: "ધામિની (મંદા)"
+        },
+        {
+          role: "Sons",
+          role_gu: "પુત્ર",
+          value: "Kulik, Mand, Mahim, Sumati, Shanaishchar and others (different Puranas mention different names)",
+          value_gu: "કુલિક, મંદ, મહિમ, સુમતિ, શનૈશ્ચર વગેરે (વિવિધ પુરાણોમાં અલગ ઉલ્લેખ મળે છે)"
         }
-      ]
+      ],
+      details_notes_heading_en: "Main mantra of Shani Maharaj",
+      details: "Om Nilanjana Samabhasam,\nRaviputram Yamagrajam,\nChhaya-Martanda Sambhutam,\nTam Namami Shanaishcharam.",
+      details_notes_heading_gu: "🙏 શનિ મહારાજનો મુખ્ય મંત્ર",
+      details_gu: "ૐ નીલાંજન સમાભાસં ।\nરવિપુત્રં યમાગ્રજમ્ ।\nછાયામાર્તંડ સંભૂતં ।\nતં નમામિ શનૈશ્ચરમ્ ॥"
     },
     {
       id: "shri-ganesh-vansh",
