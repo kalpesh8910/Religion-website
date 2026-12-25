@@ -1238,6 +1238,33 @@ window.SITE_DATA = {
         { role: "Birthplace", role_gu: "જન્મ સ્થળ", value: "Pokrangadh", value_gu: "પોકરણગઢ" },
         { role: "Samadhi", role_gu: "સમાધિ", value: "Ramdevra, Jaisalmer", value_gu: "રામદેવરા, જેસલમેર" }
       ]
+    },
+    {
+      id: "navgrah-wives",
+      name: "Wives of the Navagraha deities",
+      name_gu: "નવગ્રહ દેવતાની પત્નીઓના નામ",
+      relations: [
+        { role: "Surya", role_gu: "સૂર્ય", value: "Sandhya, Chhaya Devi", value_gu: "સંધ્યા, છાયા દેવી" },
+        { role: "Chandra", role_gu: "ચંદ્ર", value: "Rohini Devi", value_gu: "રોહિણી દેવી" },
+        { role: "Mangal", role_gu: "મંગળ", value: "Shakti Devi", value_gu: "શક્તિ દેવી" },
+        { role: "Budh", role_gu: "બુધ", value: "Ila Devi", value_gu: "ઇલા દેવી" },
+        { role: "Brihaspati", role_gu: "બૃહસ્પતિ", value: "Tara Devi", value_gu: "તારા દેવી" },
+        { role: "Shukra", role_gu: "શુક્ર", value: "Sukirti, Urjasvati Devi", value_gu: "સુકીર્તિ, ઊર્જસ્વતી દેવી" },
+        { role: "Shani", role_gu: "શનિ", value: "Neela Devi", value_gu: "નીલા દેવી" },
+        { role: "Rahu", role_gu: "રાહુ", value: "Simhi Devi", value_gu: "સિંહી દેવી" },
+        { role: "Ketu", role_gu: "કેતુ", value: "Chitralekha Devi", value_gu: "ચિત્રલેખા દેવી" }
+      ]
+    },
+    {
+      id: "veda-wives",
+      name: "Wives of the Vedas",
+      name_gu: "વેદોની પત્નીઓના નામ",
+      relations: [
+        { role: "Rigveda", role_gu: "ઋગ્વેદ", value: "Samdhenyah", value_gu: "સામધેન્યાઃ" },
+        { role: "Yajurveda", role_gu: "યજુર્વેદ", value: "Srigayah", value_gu: "સૃગાયાઃ" },
+        { role: "Samaveda", role_gu: "સામવેદ", value: "Kuhvah", value_gu: "કુહ્વાઃ" },
+        { role: "Atharvaveda", role_gu: "અથર્વવેદ", value: "Samidhah", value_gu: "સમિધઃ" }
+      ]
     }
   ]
 };
