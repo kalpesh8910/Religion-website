@@ -1217,6 +1217,27 @@ window.SITE_DATA = {
       ],
       details: "Markandeya Rishi was born with a destined lifespan of only 16 years. His father was Mrikandu Rishi and his mother was Marudmati.",
       details_gu: "માર્કંડેય ઋષિ જન્મથી જ ફક્ત ૧૬ (સોળ) વર્ષનું આયુષ્ય લઈને જન્મ્યા હતા.\nતેમના પિતાનું નામ મૃકંડુ ઋષિ અને માતાનું નામ મરુદમતી હતું."
+    },
+    {
+      id: "ramapir",
+      name: "Ramapir (Baba Ramdev)",
+      name_gu: "રામાપીર",
+      relations: [
+        {
+          role: "Birth",
+          role_gu: "જન્મ",
+          value: "Bhadarva Sud Dasham, V.S. 1409",
+          value_gu: "ભાદરવા સુદ દશમ, વિ.સં. ૧૪૦૯"
+        },
+        { role: "Father", role_gu: "પિતા", value: "Ajmalji", value_gu: "અજમલજી" },
+        { role: "Mother", role_gu: "માતા", value: "Minalde", value_gu: "મીનલ દે" },
+        { role: "Wife", role_gu: "પત્ની", value: "Netalde", value_gu: "નેતલદે" },
+        { role: "Brother", role_gu: "ભાઈ", value: "Viramdev", value_gu: "વિરમદેવ" },
+        { role: "Sister", role_gu: "બહેન", value: "Saguna", value_gu: "સગુણા" },
+        { role: "Guru", role_gu: "ગુરુ", value: "Balinath", value_gu: "બાળીનાથ" },
+        { role: "Birthplace", role_gu: "જન્મ સ્થળ", value: "Pokrangadh", value_gu: "પોકરણગઢ" },
+        { role: "Samadhi", role_gu: "સમાધિ", value: "Ramdevra, Jaisalmer", value_gu: "રામદેવરા, જેસલમેર" }
+      ]
     }
   ]
 };
