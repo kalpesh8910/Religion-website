@@ -2114,3 +2114,57 @@ body:not(.lang-gu):not(.lang-hi) .app-tab {
     right: 0;
   }
 }
+
+/* WhatsApp share button */
+.wa-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 46px;
+  margin: 1.1rem 0 0;
+  padding: 0.45rem 1.3rem;
+  border: 0;
+  border-radius: 23px;
+  background: #1f6b4a;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wa-share:hover {
+  background: #17543a;
+}
+.wa-share svg {
+  flex: none;
+}
+.mantra-detail-card .wa-share {
+  margin: 0.4rem 0 1.1rem;
+}
+.home-page > .wa-share {
+  order: 6;
+  margin: 1.5rem auto 0;
+}
+main .card {
+  scroll-margin-top: 5.5rem;
+}
+.wa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 6.5rem;
+  z-index: 90;
+  width: max-content;
+  max-width: 90vw;
+  padding: 0.8rem 1.2rem;
+  transform: translateX(-50%);
+  border-radius: 16px;
+  background: var(--text);
+  color: #ffffff;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .home-page > .wa-share {
+    grid-column: 1 / -1;
+  }
+}
