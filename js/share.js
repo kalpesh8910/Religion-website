@@ -55,14 +55,6 @@
   }
 
   function messageFor(btn) {
-    var home = btn.closest(".home-page");
-    if (home) {
-      var bits = [".home-banner-title", ".home-banner-welcome"].map(function (q) {
-        var e = home.querySelector(q);
-        return e ? tidy(e.innerText) : "";
-      });
-      return { body: "*" + bits[0] + "*\n" + bits[1], url: location.origin + "/" };
-    }
     var card = btn.closest(".card");
     var h = card.querySelector("h2, h3");
     var out = [];
@@ -131,8 +123,6 @@
         card.appendChild(makeButton());
       }
     });
-    var home = document.querySelector(".home-page");
-    if (home && !home.querySelector(".wa-share")) home.appendChild(makeButton());
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -2142,10 +2142,6 @@ body:not(.lang-gu):not(.lang-hi) .app-tab {
 .mantra-detail-card .wa-share {
   margin: 0.4rem 0 1.1rem;
 }
-.home-page > .wa-share {
-  order: 6;
-  margin: 1.5rem auto 0;
-}
 main .card {
   scroll-margin-top: 5.5rem;
 }
@@ -2162,9 +2158,4 @@ main .card {
   background: var(--text);
   color: #ffffff;
   text-align: center;
-}
-@media (min-width: 900px) {
-  .home-page > .wa-share {
-    grid-column: 1 / -1;
-  }
 }
