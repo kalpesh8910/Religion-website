@@ -50,18 +50,13 @@
     });
   }
 
-  function pageUrl(hash) {
-    return location.origin + location.pathname + (hash ? "#" + hash : "");
-  }
-
   function messageFor(btn) {
     var card = btn.closest(".card");
     var h = card.querySelector("h2, h3");
     var out = [];
     if (h) out.push("*" + tidy(h.innerText).replace(/:$/, "") + "*");
     read(card, out);
-    var hash = card.id && card.id.indexOf("-detail-content") === -1 ? card.id : location.hash.replace(/^#/, "");
-    return { body: out.filter(Boolean).join("\n\n"), url: pageUrl(hash) };
+    return out.filter(Boolean).join("\n\n");
   }
 
   function toast(msg) {
@@ -74,24 +69,22 @@
   }
 
   function send(btn) {
-    var m = messageFor(btn);
-    var tail = "\n\n🙏 " + t("share_more") + "\n" + m.url;
+    var text = messageFor(btn);
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (mobile) {
-      location.href = "whatsapp://send?text=" + encodeURIComponent(m.body + tail);
+      location.href = "whatsapp://send?text=" + encodeURIComponent(text);
       setTimeout(function () {
         if (!document.hidden && document.hasFocus()) toast(t("share_no_app"));
       }, 2500);
       return;
     }
-    var lines = m.body.split("\n");
-    var body = m.body;
-    while (encodeURIComponent(body + tail).length > DESKTOP_MAX && lines.length > 1) {
+    var lines = text.split("\n");
+    while (encodeURIComponent(text).length > DESKTOP_MAX && lines.length > 1) {
       lines.pop();
-      body = lines.join("\n") + "\n…";
+      text = lines.join("\n") + "\n…";
     }
-    window.open("https://wa.me/?text=" + encodeURIComponent(body + tail), "_blank", "noopener");
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
   function makeButton() {
@@ -105,7 +98,7 @@
     return b;
   }
 
-  // An address of its own for each card, so the link opens at that card
+  // An address of its own for each card, so links already sent still open at that card
   function cardId(card, h) {
     if (card.id) return;
     var k = h.getAttribute("data-i18n");

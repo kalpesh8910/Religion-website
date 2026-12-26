@@ -123,7 +123,6 @@
       mantra_list_aria: "Mantra list",
       mantra_back: "← All mantras",
       share_whatsapp: "Send on WhatsApp",
-      share_more: "For more mantras:",
       share_no_app: "WhatsApp did not open. Please check that it is installed.",
       footer_edit_data:
         'Add or edit entries in <code>js/site-data.js</code>.',
@@ -837,7 +836,6 @@
       mantra_list_aria: "મંત્રની યાદી",
       mantra_back: "← બધા મંત્રો",
       share_whatsapp: "WhatsApp પર મોકલો",
-      share_more: "વધુ મંત્રો માટે:",
       share_no_app: "WhatsApp ખૂલ્યું નહીં. ફોનમાં WhatsApp છે કે નહીં તે જુઓ.",
       footer_edit_data:
         'સામગ્રી ઉમેરો અથવા બદલો: <code>js/site-data.js</code>.',
@@ -1547,7 +1545,6 @@
       mantra_list_aria: "मंत्रों की सूची",
       mantra_back: "← सभी मंत्र",
       share_whatsapp: "WhatsApp पर भेजें",
-      share_more: "और मंत्रों के लिए:",
       share_no_app: "WhatsApp नहीं खुला। फ़ोन में WhatsApp है या नहीं, देखें।",
       footer_edit_data: 'सामग्री जोड़ें या संपादित करें: <code>js/site-data.js</code>.',
       empty_no_mantras_html: 'अभी कोई मंत्र नहीं है। <code>js/site-data.js</code> में <code>mantras</code> के तहत जोड़ें।',
