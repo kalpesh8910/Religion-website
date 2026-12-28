@@ -5,8 +5,8 @@
   --bg-deep: #f9d3df;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --text: #3d1226;
-  --text-muted: #6a3a4f;
+  --text: #2b0a1a;
+  --text-muted: #4d2136;
   --accent: #a3164a;
   --accent-gold: #d94f7f;
   --accent-soft: #fdeaf0;
@@ -1159,7 +1159,7 @@ main h3 {
   font-size: 0.9375rem;
   color: var(--text-muted);
   margin: 0;
-  font-style: italic;
+  font-style: normal;
 }
 
 .card .religion-desc {
@@ -2321,4 +2321,82 @@ body:not(.lang-gu):not(.lang-hi) .home-title {
   .home-page .today-mantra { grid-row: 4; }
   .home-page .home-featured-frame:last-child,
   .home-page .home-about { grid-row: 5; }
+}
+
+/* Clear reading: larger, heavier, upright text everywhere */
+body {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.card .mantra-text,
+.mantra-text,
+.mantra-text-hi {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.85;
+}
+.card .translation,
+.translation {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.75;
+  color: var(--text);
+}
+.card .meaning-label,
+.meaning-label {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.card .meta,
+.mantra-list-meta {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.mantra-list-title {
+  font-size: 1.1875rem;
+}
+.mantra-list-hint,
+main label {
+  font-size: 1.0625rem;
+}
+.practices,
+.practices li,
+.card .religion-desc,
+.home-about-text,
+.home-banner-sub {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--text);
+}
+.rishi-rel-role,
+.rishi-rel-sep,
+.rishi-rel-val,
+.rishi-detail-note,
+.rishi-detail-notes p {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.rishi-rel-role {
+  font-weight: 700;
+}
+.today-text {
+  font-size: 1.3125rem;
+}
+.app-tab-label {
+  font-weight: 700;
+}
+label[for="filter-mantra-language"] {
+  font-size: 1.0625rem;
+}
+.rishi-detail-notes .rishi-detail-note {
+  font-weight: 600;
+}
+.card ul.practices li::before {
+  /* middle of the first line */
+  top: calc(1.75 * 1.1875rem / 2 - 0.35rem);
 }
