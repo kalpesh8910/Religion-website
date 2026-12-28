@@ -671,6 +671,19 @@ window.SITE_DATA = {
       language_gu: "સંસ્કૃત / ગુજરાતી",
       religion: "Hinduism",
       religion_gu: "હિન્દુ ધર્મ"
+    },
+    {
+      id: "ganesh-mantra",
+      title: "Ganesh Mantra",
+      title_gu: "ગણેશ મંત્ર",
+      text: "ॐ गं गणपतये नमः ॥",
+      text_gu: "ૐ ગં ગણપતયે નમઃ ॥",
+      translation: "Om, salutations to Lord Ganapati.",
+      translation_gu: "ૐ, ભગવાન ગણપતિને નમસ્કાર.",
+      language: "Sanskrit",
+      language_gu: "સંસ્કૃત / ગુજરાતી",
+      religion: "Hinduism",
+      religion_gu: "હિન્દુ ધર્મ"
     }
   ],
   religions: [],

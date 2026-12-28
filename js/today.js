@@ -8,7 +8,7 @@
     ["surya-mantra", "gayatri-mantra"],
     ["shiv-no-mantra", "mahamrityunjaya-mantra", "namami-gange-mantra"],
     ["hanumanji", "ramchandra-bhagwan-mantra", "makardhwaj-gayatri-mantra"],
-    ["krishna-vandan-mantra", "vishnu-puja-mantra", "swastik-mangalam-mantra"],
+    ["krishna-vandan-mantra", "ganesh-mantra", "vishnu-puja-mantra", "swastik-mangalam-mantra"],
     ["guru-dattatreya-mantra", "vasishtha-pratarkshini-mantra", "kagbhushundi-mantra"],
     ["mahalakshmi-beej-mantra", "siddhidatri-mantra", "bhavani-dhyana-mantra", "saraswati-dhyana-mantra",
       "jogani-maa-mantra", "mahakalratri-dhyana-mantra", "manasa-devi-mantra", "tulsi-mantra-shiv-sakhi"],
