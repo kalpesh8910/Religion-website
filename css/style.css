@@ -2295,3 +2295,30 @@ main .card {
   font-weight: 700;
   text-decoration: none;
 }
+
+/* Home page title: big and centred; the small name in the header would repeat it */
+.home-page .home-title {
+  order: -1;
+  grid-column: 1 / -1;
+  margin: 0 0 1.1rem;
+  text-align: center;
+  font-size: clamp(2.3rem, 10vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+body:has(.home-title) .logo {
+  visibility: hidden;
+}
+body:not(.lang-gu):not(.lang-hi) .home-title {
+  font-size: clamp(1.7rem, 8.2vw, 3.4rem);
+}
+@media (min-width: 900px) {
+  /* the title takes the first row, everything else moves down one */
+  .home-page .home-title { grid-row: 1; }
+  .home-page .home-featured-frame:first-child { grid-row: 2 / span 2; }
+  .home-page .jay-girnari { grid-row: 2; }
+  .home-page .home-banner { grid-row: 3; }
+  .home-page .today-mantra { grid-row: 4; }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about { grid-row: 5; }
+}
