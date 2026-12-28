@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v33";
+var CACHE = "religion-v34";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
@@ -20,6 +20,7 @@ var CORE = [
   "js/main.js",
   "js/share.js",
   "js/today.js",
+  "js/search.js",
   "js/pwa.js",
   "images/home-shiva-pungi.png",
   "images/home-waghanath-bapu.png",
