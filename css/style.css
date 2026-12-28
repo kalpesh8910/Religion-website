@@ -2159,3 +2159,73 @@ main .card {
   color: #ffffff;
   text-align: center;
 }
+
+/* Mantra of the day (home) */
+.today-mantra {
+  order: 3;
+  box-sizing: border-box;
+  align-self: stretch;
+  width: 100%;
+  max-width: 34rem;
+  margin: 1.5rem auto 0;
+  padding: 1.4rem 1rem 1.5rem;
+  border-radius: 48px 20px 20px 20px;
+  background: #ffffff;
+  text-align: center;
+}
+.today-mantra[hidden] {
+  display: none;
+}
+.today-mantra::before {
+  content: "";
+  display: block;
+  width: 3.7rem;
+  height: 2.2rem;
+  margin: 0 auto 0.4rem;
+  background: url("../images/lotus.svg") center / contain no-repeat;
+}
+.today-label {
+  margin: 0;
+  color: #1f6b4a;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.today-title {
+  margin: 0.15rem 0 0.6rem;
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.today-text {
+  margin: 0 0 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.today-link,
+.today-link:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 0.4rem 1.6rem;
+  border-radius: 23px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (min-width: 900px) {
+  .home-page .today-mantra {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 0.5rem;
+  }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about {
+    grid-row: 4;
+  }
+}
