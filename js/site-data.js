@@ -781,7 +781,7 @@ window.SITE_DATA = {
       name_gu: "ભક્ત ધ્રુવજી",
       relations: [
         { role: "Mother", role_gu: "માતા", value: "Suniti", value_gu: "સુનીતી" },
-        { role: "Father", role_gu: "પિતા", value: "", value_gu: "" }
+        { role: "Father", role_gu: "પિતા", value: "Uttanapada", value_gu: "ઉત્તાનપાદ" }
       ]
     },
     {
@@ -896,10 +896,15 @@ window.SITE_DATA = {
         {
           role: "Brothers",
           role_gu: "ભાઈ",
-          value: "Yamraj; Karna; Sugriva",
-          value_gu: "યમરાજ; કર્ણ; સુગ્રીવ"
+          value: "Yamraj, Karna, Sugriva, Ashwini Kumar",
+          value_gu: "યમરાજ, કર્ણ, સુગ્રીવ, અશ્વિનીકુમાર"
         },
-        { role: "Sister", role_gu: "બહેન", value: "Yamunaji", value_gu: "યમુનાજી" },
+        {
+          role: "Sisters",
+          role_gu: "બહેન",
+          value: "Yamunaji, Bhadra, Suvarchala, Kalindi, Tapi",
+          value_gu: "યમુનાજી, ભદ્રા, સુવર્ચલા, કાલિન્દી, તાપી"
+        },
         {
           role: "Lord of (adhipati)",
           role_gu: "અધિપતી",
@@ -915,8 +920,8 @@ window.SITE_DATA = {
         {
           role: "Sons",
           role_gu: "પુત્ર",
-          value: "Kulik, Mand, Mahim, Sumati, Shanaishchar and others (different Puranas mention different names)",
-          value_gu: "કુલિક, મંદ, મહિમ, સુમતિ, શનૈશ્ચર વગેરે (વિવિધ પુરાણોમાં અલગ ઉલ્લેખ મળે છે)"
+          value: "Kulik, Mand, Mahim, Sumati, Shanaishchar",
+          value_gu: "કુલિક, મંદ, મહિમ, સુમતિ, શનૈશ્ચર"
         }
       ],
       details_notes_heading_en: "Main mantra of Shani Maharaj",
