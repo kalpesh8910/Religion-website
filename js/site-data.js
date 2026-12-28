@@ -691,6 +691,8 @@ window.SITE_DATA = {
       title_gu: "આસ્તિક ઋષિ (નાગગુરુ)નો મંત્ર",
       text: "१. आस्तिक मुनि मंत्र\nॐ आस्तिक मुनिभ्यो नमः ॥\n\n२. सरल नाम मंत्र\nॐ श्री आस्तिकाय नमः ॥\n\n३. आस्तिक ऋषि स्मरण मंत्र\nयो जरत्कारुणा जातो जरत्कारौ महायशाः ।\nआस्तीकः सर्पसत्रे वः पन्नगान् योऽभ्यरक्षत् ॥\nतं स्मरन्तं महाभागा न मां हिंसितुमर्हथ ॥",
       text_gu: "૧. આસ્તિક મુનિ મંત્ર\nૐ આસ્તિક મુનિભ્યો નમઃ ॥\n\n૨. સરળ નામ મંત્ર\nૐ શ્રી આસ્તિકાય નમઃ ॥\n\n૩. આસ્તિક ઋષિ સ્મરણ મંત્ર\nયો જરત્કારુણા જાતો જરત્કારૌ મહાયશાઃ ।\nઆસ્તીકઃ સર્પસત્રે વઃ પન્નગાન્ યોઽભ્યરક્ષત્ ॥\nતં સ્મરન્તં મહાભાગા ન માં હિંસિતુમર્હથ ॥",
+      translation: "1. Om, salutations to Astik Muni.\n2. Om, salutations to Shri Astik.\n3. The greatly renowned Astik, born to sage Jaratkaru and mother Jaratkaru, protected you serpents at the snake sacrifice. O fortunate ones, I remember him, so please do not harm me.",
+      translation_gu: "૧. ૐ, આસ્તિક મુનિને નમસ્કાર.\n૨. ૐ, શ્રી આસ્તિકને નમસ્કાર.\n૩. જરત્કારુ ઋષિ અને માતા જરત્કારુના પુત્ર, મહાન યશસ્વી આસ્તિકે સર્પયજ્ઞમાં તમારી, નાગોની, રક્ષા કરી હતી. હે મહાભાગ્યશાળી નાગો, હું તેમનું સ્મરણ કરું છું, માટે મને હાનિ ન કરશો.",
       language: "Sanskrit",
       language_gu: "સંસ્કૃત / ગુજરાતી",
       religion: "Hinduism",
