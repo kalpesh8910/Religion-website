@@ -8,6 +8,16 @@
     "tilak-mantra-swasti-pavini", "mataji-shrifal-mantra", "dharma-ketava-mantra", "svayam-tilak-mantra",
     "brahma-mantra-avahana", "chandra-mantra-avahana", "tilak-mantra"];
 
+  // Used on the first visit after an update, while the phone still holds the old translations
+  var WORDS = {
+    today_mantra: { gu: "આજનો મંત્ર", hi: "आज का मंत्र", en: "Mantra of the day" },
+    today_read: { gu: "આખો મંત્ર વાંચો", hi: "पूरा मंत्र पढ़ें", en: "Open this mantra" }
+  };
+  function t(k) {
+    var s = window.SITE_I18N.t(k);
+    return s === k ? WORDS[k][window.SITE_I18N.getLang()] : s;
+  }
+
   function pick() {
     var seen = {};
     var list = ((window.SITE_DATA && window.SITE_DATA.mantras) || []).filter(function (m) {
@@ -25,7 +35,6 @@
     var m = pick();
     if (!box || !m) return;
     var gu = window.SITE_I18N.getLang() === "gu";
-    var t = window.SITE_I18N.t;
     box.querySelector(".today-label").textContent = t("today_mantra");
     box.querySelector(".today-title").textContent = (gu && m.title_gu) || m.title;
     var p = box.querySelector(".today-text");
