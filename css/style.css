@@ -2512,10 +2512,10 @@ label[for="filter-mantra-language"] {
 }
 
 /* ---- Mantras: a picture beside each name ----------------------------- */
-#mantra-list {
+main .mantra-list {
   grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
 }
-#mantra-list .mantra-list-link {
+main .mantra-list .mantra-list-link {
   display: grid;
   grid-template-columns: 5.25rem minmax(0, 1fr);
   grid-template-rows: auto auto;
@@ -2527,14 +2527,14 @@ label[for="filter-mantra-language"] {
   text-align: left;
   border-radius: 60px 20px 20px 60px;
 }
-#mantra-list .mantra-list-img,
-#mantra-list .mantra-list-link::before {
+main .mantra-list .mantra-list-img,
+main .mantra-list .mantra-list-link::before {
   grid-column: 1;
   grid-row: 1 / span 2;
   align-self: center;
   justify-self: center;
 }
-#mantra-list .has-img::before {
+main .mantra-list .has-img::before {
   content: none;
 }
 .mantra-list-img {
@@ -2544,12 +2544,12 @@ label[for="filter-mantra-language"] {
   object-fit: cover;
   object-position: 50% 0;
 }
-#mantra-list .mantra-list-title {
+main .mantra-list .mantra-list-title {
   grid-column: 2;
   grid-row: 1;
   align-self: end;
 }
-#mantra-list .mantra-list-meta {
+main .mantra-list .mantra-list-meta {
   grid-column: 2;
   grid-row: 2;
   align-self: start;
@@ -2567,4 +2567,8 @@ label[for="filter-mantra-language"] {
 .mantra-detail-card .wa-share,
 .mantra-detail-card .mantra-bilingual {
   clear: both;
+}
+#rishi-list .mantra-list-title {
+  grid-row: 1 / span 2;
+  align-self: center;
 }

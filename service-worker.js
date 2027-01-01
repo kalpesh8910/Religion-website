@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v43";
+var CACHE = "religion-v44";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
@@ -83,6 +83,33 @@ var CORE = [
   "images/mantra/bhojan-mantra-48.svg",
   "images/mantra/ganesh-mantra.svg",
   "images/mantra/astik-rishi-mantra.svg",
+  "images/rishi/durvasa-rishi.svg",
+  "images/rishi/dadhichi-rishi.svg",
+  "images/rishi/prahlad.svg",
+  "images/rishi/uddalaka-rishi.svg",
+  "images/rishi/ashtavakra-muni.svg",
+  "images/rishi/kamadeva.svg",
+  "images/rishi/bhakt-dhruvji.svg",
+  "images/rishi/sant-tulsidas.svg",
+  "images/rishi/shrutashrava-rishi.svg",
+  "images/rishi/dattatreya-24-gurus.svg",
+  "images/rishi/sant-kabir.svg",
+  "images/rishi/shani-maharaj.svg",
+  "images/rishi/bhishma-pitamah-kuru.svg",
+  "images/rishi/arundhati.svg",
+  "images/rishi/rishi-parashar.svg",
+  "images/rishi/daksha-prajapati.svg",
+  "images/rishi/kubera.svg",
+  "images/rishi/nandi.svg",
+  "images/rishi/rama-ancestors.svg",
+  "images/rishi/ramayana-wives.svg",
+  "images/rishi/sarayu-nadi.svg",
+  "images/rishi/vishwakarma.svg",
+  "images/rishi/shravan.svg",
+  "images/rishi/markandeya-rishi.svg",
+  "images/rishi/ramapir.svg",
+  "images/rishi/navgrah-wives.svg",
+  "images/rishi/veda-wives.svg",
   "images/lotus.svg",
   "images/lotus-back.svg",
   "images/lotus-front.svg",

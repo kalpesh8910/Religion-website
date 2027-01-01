@@ -261,8 +261,8 @@
     return "sa";
   }
 
-  function mantraImage(slug, className) {
-    var src = (window.SITE_MANTRA_IMAGES || {})[slug];
+  function listImage(images, slug, className) {
+    var src = (images || {})[slug];
     if (!src) return null;
     var img = document.createElement("img");
     img.className = className;
@@ -598,7 +598,7 @@
       detailPanel.hidden = false;
 
       detailContent.innerHTML = buildMantraDetailHtml(m, L);
-      var pic = mantraImage(maps.indexToSlug[mantras.indexOf(m)], "mantra-detail-img");
+      var pic = listImage(window.SITE_MANTRA_IMAGES, maps.indexToSlug[mantras.indexOf(m)], "mantra-detail-img");
       if (pic) detailContent.insertBefore(pic, detailContent.firstChild);
       var title = pickLocalized(m, "title", L) || I().t("untitled");
       document.title = title + I().t("doc_title_mantra_detail_suffix");
@@ -710,7 +710,7 @@
         a.href = "#" + encodeURIComponent(slug);
         a.setAttribute("aria-label", I().t("open_mantra_prefix") + displayTitle);
 
-        var pic = mantraImage(slug, "mantra-list-img");
+        var pic = listImage(window.SITE_MANTRA_IMAGES, slug, "mantra-list-img");
         if (pic) {
           a.classList.add("has-img");
           a.appendChild(pic);
@@ -863,6 +863,8 @@
       detailPanel.hidden = false;
 
       detailContent.innerHTML = buildRishiDetailHtml(r);
+      var pic = listImage(window.SITE_RISHI_IMAGES, maps.indexToSlug[items.indexOf(r)], "mantra-detail-img");
+      if (pic) detailContent.insertBefore(pic, detailContent.firstChild);
       var title = pickLocalized(r, "name", lang()) || I().t("untitled");
       document.title = title + I().t("doc_title_rishi_detail_suffix");
       if (backBtn) backBtn.focus();
@@ -912,6 +914,12 @@
         a.className = "mantra-list-link";
         a.href = "#" + encodeURIComponent(slug);
         a.setAttribute("aria-label", I().t("open_rishi_prefix") + displayTitle);
+
+        var pic = listImage(window.SITE_RISHI_IMAGES, slug, "mantra-list-img");
+        if (pic) {
+          a.classList.add("has-img");
+          a.appendChild(pic);
+        }
 
         var titleSpan = document.createElement("span");
         titleSpan.className = "mantra-list-title";

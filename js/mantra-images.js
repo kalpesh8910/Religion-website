@@ -53,3 +53,40 @@ window.SITE_MANTRA_IMAGES = {
   "ganesh-mantra": "images/mantra/ganesh-mantra.svg",
   "astik-rishi-mantra": "images/mantra/astik-rishi-mantra.svg"
 };
+
+/* The same for the sages page: entry id -> file. */
+window.SITE_RISHI_IMAGES = {
+  "durvasa-rishi": "images/rishi/durvasa-rishi.svg",
+  "dadhichi-rishi": "images/rishi/dadhichi-rishi.svg",
+  "prahlad": "images/rishi/prahlad.svg",
+  "uddalaka-rishi": "images/rishi/uddalaka-rishi.svg",
+  "ashtavakra-muni": "images/rishi/ashtavakra-muni.svg",
+  "kamadeva": "images/rishi/kamadeva.svg",
+  "bhakt-dhruvji": "images/rishi/bhakt-dhruvji.svg",
+  "sant-tulsidas": "images/rishi/sant-tulsidas.svg",
+  "shrutashrava-rishi": "images/rishi/shrutashrava-rishi.svg",
+  "dattatreya-24-gurus": "images/rishi/dattatreya-24-gurus.svg",
+  "sant-kabir": "images/rishi/sant-kabir.svg",
+  "shani-maharaj": "images/rishi/shani-maharaj.svg",
+  "shri-ganesh-vansh": "images/mantra/ganesh-mantra.svg",
+  "shri-hanuman-vansh": "images/mantra/hanumanji.svg",
+  "agnideva": "images/mantra/agni-pragatavvano-mantra.svg",
+  "mansa-devi": "images/mantra/manasa-devi-mantra.svg",
+  "rishi-kashyap-vansh": "images/rishi-6-kashyapa.jpg",
+  "atri-rishi": "images/rishi-4-atri.jpg",
+  "bhishma-pitamah-kuru": "images/rishi/bhishma-pitamah-kuru.svg",
+  "arundhati": "images/rishi/arundhati.svg",
+  "rishi-parashar": "images/rishi/rishi-parashar.svg",
+  "daksha-prajapati": "images/rishi/daksha-prajapati.svg",
+  "kubera": "images/rishi/kubera.svg",
+  "nandi": "images/rishi/nandi.svg",
+  "rama-ancestors": "images/rishi/rama-ancestors.svg",
+  "ramayana-wives": "images/rishi/ramayana-wives.svg",
+  "sarayu-nadi": "images/rishi/sarayu-nadi.svg",
+  "vishwakarma": "images/rishi/vishwakarma.svg",
+  "shravan": "images/rishi/shravan.svg",
+  "markandeya-rishi": "images/rishi/markandeya-rishi.svg",
+  "ramapir": "images/rishi/ramapir.svg",
+  "navgrah-wives": "images/rishi/navgrah-wives.svg",
+  "veda-wives": "images/rishi/veda-wives.svg"
+};
