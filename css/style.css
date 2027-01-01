@@ -3220,8 +3220,8 @@ html[lang="en"] .cal-tithi.is-full {
 .invocation-end {
   grid-column: 3;
   justify-self: end;
-  color: #1f6b4a;
-  font-size: 0.95rem;
+  color: #cc4a00;
+  font-size: 1rem;
 }
 @media (max-width: 359px) {
   .invocation { padding-inline: 0.6rem; }
