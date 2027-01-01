@@ -2403,9 +2403,9 @@ label[for="filter-mantra-language"] {
 
 /* ---- Home: seven sages slider --------------------------------------- */
 .rishi-slider {
-  order: 3;
+  order: 0;
   width: min(68vw, 16rem);
-  margin: 1.5rem 0 0.25rem;
+  margin: 0 0 1.5rem;
   text-align: center;
 }
 .rishi-slider-title {
@@ -2418,7 +2418,7 @@ label[for="filter-mantra-language"] {
   overflow: hidden;
   border: 0.4rem solid #ffffff;
   border-radius: 48px 20px 48px 20px;
-  background: #ffffff;
+  background: #f3e3c9;
   touch-action: pan-y;
 }
 .rishi-slide {
@@ -2499,4 +2499,14 @@ label[for="filter-mantra-language"] {
   .rishi-slide.is-active {
     transition: none;
   }
+}
+@media (min-width: 900px) {
+  /* the slider takes the row under the title, everything else moves down one */
+  .home-page .rishi-slider { grid-column: 1 / -1; grid-row: 2; }
+  .home-page .home-featured-frame:first-child { grid-row: 3 / span 2; }
+  .home-page .jay-girnari { grid-row: 3; }
+  .home-page .home-banner { grid-row: 4; }
+  .home-page .today-mantra { grid-row: 5; }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about { grid-row: 6; }
 }
