@@ -2595,3 +2595,21 @@ main .mantra-list .mantra-list-meta {
 .vahivat-steps .practices {
   margin: 0 0 1.1rem;
 }
+
+/* ---- Knowledge: a picture beside each topic -------------------------- */
+.card-img {
+  float: right;
+  width: clamp(6rem, 27vw, 8rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 0.75rem 0.75rem;
+  border-radius: 50%;
+}
+.card > .card-img + h2 {
+  margin-top: 0;
+  padding-left: 0.6rem;
+}
+.card > .card-img ~ ul.practices[style*="grid"],
+.card > .card-img ~ .wa-share {
+  clear: both;
+}
