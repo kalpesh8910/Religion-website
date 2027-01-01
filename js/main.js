@@ -281,13 +281,6 @@
 
   function buildMantraDetailHtml(m, L) {
     var title = pickLocalized(m, "title", L) || I().t("untitled");
-    var rel = pickLocalized(m, "religion", L);
-    var lng = pickLocalized(m, "language", L);
-    var meta = [];
-    if (rel) meta.push(escapeHtml(rel));
-    if (lng) meta.push(escapeHtml(lng));
-    var metaHtml = meta.length ? '<p class="meta">' + meta.join(" · ") + "</p>" : "";
-
     var hi = mantraHindiBody(m).trim();
     var gu = mantraGujaratiBody(m).trim();
 
@@ -337,7 +330,6 @@
         '<h2 class="mantra-detail-title">' +
         escapeHtml(title) +
         "</h2>" +
-        metaHtml +
         '<div class="mantra-bilingual">' +
         langBlock("mantra_heading_hi", hi, "hi", transHi) +
         langBlock("mantra_heading_gu", gu, "gu", transGu) +
@@ -351,7 +343,6 @@
         '<h2 class="mantra-detail-title">' +
         escapeHtml(title) +
         "</h2>" +
-        metaHtml +
         '<div class="mantra-bilingual">' +
         langBlock("mantra_heading_gu", gu, "gu", m.translation_gu) +
         "</div>"
@@ -366,7 +357,6 @@
       '<h2 class="mantra-detail-title">' +
       escapeHtml(title) +
       "</h2>" +
-      metaHtml +
       '<p class="mantra-text" lang="' +
       tl +
       '">' +
@@ -709,8 +699,6 @@
         li.className = "mantra-list-item";
 
         var displayTitle = pickLocalized(m, "title", L) || I().t("untitled");
-        var relD = pickLocalized(m, "religion", L);
-        var lngD = pickLocalized(m, "language", L);
 
         var a = document.createElement("a");
         a.className = "mantra-list-link";
@@ -727,18 +715,7 @@
         titleSpan.className = "mantra-list-title";
         titleSpan.textContent = displayTitle;
 
-        var metaBits = [];
-        if (relD) metaBits.push(relD);
-        if (lngD) metaBits.push(lngD);
-        if (metaBits.length) {
-          var metaSpan = document.createElement("span");
-          metaSpan.className = "mantra-list-meta";
-          metaSpan.textContent = metaBits.join(" · ");
-          a.appendChild(titleSpan);
-          a.appendChild(metaSpan);
-        } else {
-          a.appendChild(titleSpan);
-        }
+        a.appendChild(titleSpan);
 
         var chev = document.createElement("span");
         chev.className = "mantra-list-chevron";
