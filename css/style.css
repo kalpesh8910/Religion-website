@@ -2572,3 +2572,26 @@ main .mantra-list .mantra-list-meta {
   grid-row: 1 / span 2;
   align-self: center;
 }
+
+/* ---- Vahivat: numbered steps with mantras between them --------------- */
+.vahivat-steps {
+  grid-column: 1 / -1;
+}
+.vahivat-steps .religion-desc {
+  margin: 0 0 0.85rem;
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.vahivat-steps .mantra-text {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 0.75rem;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  font-size: clamp(0.95rem, 4.3vw, 1.125rem);
+  font-weight: 600;
+  white-space: normal;
+}
+.vahivat-steps .practices {
+  margin: 0 0 1.1rem;
+}
