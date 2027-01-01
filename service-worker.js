@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v47";
+var CACHE = "religion-v48";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
@@ -12,6 +12,7 @@ var CORE = [
   "upayo.html",
   "dharm-vahivato.html",
   "dharm-knowledge.html",
+  "itihas.html",
   "religions.html",
   "offline.html",
   "css/style.css",
@@ -182,6 +183,9 @@ var CORE = [
   "images/gnan/trana_vayu_quality.svg",
   "images/gnan/vishnu_24_avatars.svg",
   "images/gnan/yogini64.svg",
+  "images/itihas/nagneshwari.svg",
+  "images/itihas/harsiddhi.svg",
+  "images/itihas/bhavani.svg",
   "images/lotus.svg",
   "images/lotus-back.svg",
   "images/lotus-front.svg",

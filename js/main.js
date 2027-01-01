@@ -107,6 +107,7 @@
       else if (path === "profile.html") metaKey = "meta_profile";
       else if (path === "photos.html") metaKey = "meta_photos";
       else if (path === "dharm-knowledge.html") metaKey = "meta_dharm_knowledge";
+      else if (path === "itihas.html") metaKey = "meta_itihas";
       meta.setAttribute("content", bundle.t(metaKey));
     }
 
@@ -134,6 +135,10 @@
     }
     if (path === "photos.html") {
       document.title = bundle.t("doc_title_photos");
+      return;
+    }
+    if (path === "itihas.html") {
+      document.title = bundle.t("doc_title_itihas");
       return;
     }
     if (path === "dharm-knowledge.html") {

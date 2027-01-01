@@ -5,6 +5,10 @@
 
   var DICT = {
     en: {
+      nav_itihas: "History",
+      itihas_h1: "History",
+      doc_title_itihas: "History — Religion & Mantras",
+      meta_itihas: "History of Nagneshwari, Harsiddhi and Bhavani Mataji.",
       nav_dharm_vahivato: "Dharam na vahivato",
       doc_title_dharm_vahivato: "Dharam na vahivato — Religion & Mantras",
       meta_dharm_vahivato: "Traditional religious practices and customs.",
@@ -761,6 +765,10 @@
       vishnu_24_avatars_24: "24. Venkateshwar"
     },
     gu: {
+      nav_itihas: "ઇતિહાસ",
+      itihas_h1: "ઇતિહાસ",
+      doc_title_itihas: "ઇતિહાસ — ધર્મ અને મંત્ર",
+      meta_itihas: "નાગણેશ્વરી, હરસિદ્ધિ અને ભવાની માતાજીનો ઇતિહાસ.",
       nav_dharm_vahivato: "ધર્મના વહીવટો",
       doc_title_dharm_vahivato: "ધર્મના વહીવટો — ધર્મ અને મંત્ર",
       meta_dharm_vahivato: "ધર્મના પરંપરાગત વહીવટો અને નિયમો.",
@@ -1517,6 +1525,10 @@
       vishnu_24_avatars_24: "૨૪. વૈકતેશ્વર"
     },
     hi: {
+      nav_itihas: "इतिहास",
+      itihas_h1: "इतिहास",
+      doc_title_itihas: "इतिहास — धर्म और मंत्र",
+      meta_itihas: "नागणेश्वरी, हरसिद्धि और भवानी माताजी का इतिहास।",
       nav_dharm_vahivato: "धर्म के वहीवट",
       doc_title_dharm_vahivato: "धर्म के वहीवट — धर्म और मंत्र",
       meta_dharm_vahivato: "धर्म के पारंपरिक वहीवट और नियम।",
