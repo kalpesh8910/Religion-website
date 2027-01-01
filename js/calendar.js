@@ -38,14 +38,31 @@
     holiday: { gu: "રજા", hi: "छुट्टी", en: "Holiday" },
     fest: { gu: "તહેવાર", hi: "त्योहार", en: "Festival" },
     ekadashi: { gu: "અગિયારસ", hi: "एकादशी", en: "Ekadashi" },
+    chog: { gu: "ચોઘડિયાં", hi: "चौघड़िया", en: "Choghadiya" },
+    dayPart: { gu: "દિવસ", hi: "दिन", en: "Day" },
+    nightPart: { gu: "રાત", hi: "रात", en: "Night" },
+    now: { gu: "અત્યારે", hi: "अभी", en: "Now" },
+    chogKey: { gu: "✓ શુભ ચોઘડિયાં", hi: "✓ शुभ चौघड़िया", en: "✓ good choghadiya" },
+    nextUp: { gu: "હવે પછી", hi: "आगे", en: "Coming up" },
+    tomorrow: { gu: "કાલે", hi: "कल", en: "tomorrow" },
+    open: { gu: "આખું કેલેન્ડર જુઓ", hi: "पूरा कैलेंडर देखें", en: "Open the calendar" },
     list: { gu: "મહિનાના તહેવાર અને વ્રત", hi: "महीने के त्योहार और व्रत", en: "Festivals and fasts this month" },
     about: {
-      gu: "તિથિ અમદાવાદના સૂર્યોદય મુજબ છે. રજા ગુજરાત સરકારની યાદી મુજબ છે. ઉપવાસ અને મુહૂર્ત માટે તમારા સંપ્રદાય કે પંડિતજીને પૂછી લેવું.",
-      hi: "तिथि अहमदाबाद के सूर्योदय के अनुसार है। छुट्टियाँ गुजरात सरकार की सूची के अनुसार हैं। व्रत और मुहूर्त के लिए अपने संप्रदाय या पंडित जी से पूछ लें।",
-      en: "Tithis are at sunrise in Ahmedabad. Holidays follow the Gujarat government list. For fasts and muhurats, please check with your own tradition or priest."
+      gu: "તિથિ અને ચોઘડિયાં અમદાવાદના સમય મુજબ છે. રજા ગુજરાત સરકારની યાદી મુજબ છે. ઉપવાસ અને મુહૂર્ત માટે તમારા સંપ્રદાય કે પંડિતજીને પૂછી લેવું.",
+      hi: "तिथि और चौघड़िया अहमदाबाद के समय के अनुसार हैं। छुट्टियाँ गुजरात सरकार की सूची के अनुसार हैं। व्रत और मुहूर्त के लिए अपने संप्रदाय या पंडित जी से पूछ लें।",
+      en: "Tithis and choghadiya are for Ahmedabad. Holidays follow the Gujarat government list. For fasts and muhurats, please check with your own tradition or priest."
     }
   };
-  var data = window.SITE_CALENDAR_2027, box, month, chosen;
+  // Each part is one eighth of the day or of the night, in a fixed round from the weekday's first
+  var CHOG = {
+    gu: { u: "ઉદ્વેગ", c: "ચલ", l: "લાભ", a: "અમૃત", k: "કાળ", s: "શુભ", r: "રોગ" },
+    hi: { u: "उद्वेग", c: "चर", l: "लाभ", a: "अमृत", k: "काल", s: "शुभ", r: "रोग" },
+    en: { u: "Udveg", c: "Char", l: "Labh", a: "Amrut", k: "Kaal", s: "Shubh", r: "Rog" }
+  };
+  var ROUND = { day: "uclaksr", night: "sacrklu" };
+  var FIRST = { day: "uarlsck", night: "sckuarl" }; // Sunday first
+  var SITE = "https://girnarimantra.in/calendar.html";
+  var data = window.SITE_CALENDAR_2027, box, month, chosen, chogOpen = false;
 
   function lang() { return window.SITE_I18N.getLang(); }
   function w(k) { return W[k][lang()] || W[k].en; }
@@ -89,6 +106,96 @@
   function today() {
     var t = new Date();
     return t.getFullYear() === YEAR ? { m: t.getMonth(), d: t.getDate() } : null;
+  }
+
+  function parts(i, half) {
+    var x = data.days[i], next = data.days[i + 1] || x;
+    var from = half === "day" ? x[4] : x[5], to = half === "day" ? x[5] : 1440 + next[4];
+    var week = new Date(YEAR, 0, 1 + i).getDay(), at = ROUND[half].indexOf(FIRST[half].charAt(week)), out = [];
+    for (var n = 0; n < 8; n++) {
+      out.push({ key: ROUND[half].charAt((at + n) % 7), from: Math.round(from + (to - from) * n / 8), to: Math.round(from + (to - from) * (n + 1) / 8) });
+    }
+    return out;
+  }
+  // The part running now; before sunrise it still belongs to last night
+  function running() {
+    var t = today();
+    if (!t) return null;
+    var d = new Date(), min = d.getHours() * 60 + d.getMinutes(), i = index(t.m, t.d);
+    if (min < data.days[i][4]) { i--; min += 1440; }
+    if (i < 0) return null;
+    return parts(i, "day").concat(parts(i, "night")).filter(function (p) { return min >= p.from && min < p.to; })[0] || null;
+  }
+  function good(k) { return "las".indexOf(k) >= 0; }
+  function hm(min) { min = Math.round(min) % 1440; var h = Math.floor(min / 60); return num((h % 12 || 12) + ":" + two(min % 60)); }
+
+  function choghadiya() {
+    var t = today(), isToday = t && t.m === month && t.d === chosen, live = isToday ? running() : null;
+    var d = el("details", "cal-chog"), s = el("summary", "", w("chog"));
+    d.open = chogOpen;
+    d.addEventListener("toggle", function () { chogOpen = d.open; });
+    if (live) s.appendChild(el("span", good(live.key) ? "is-good" : "", w("now") + ": " + pick(CHOG)[live.key] + ", " + until(live.to % 1440)));
+    d.appendChild(s);
+    var two_ = el("div", "cal-chog-halves");
+    ["day", "night"].forEach(function (half) {
+      var col = el("div");
+      col.appendChild(el("h3", "", w(half + "Part")));
+      var ul = el("ul");
+      parts(index(month, chosen), half).forEach(function (p) {
+        var li = el("li", (good(p.key) ? "is-good" : "") + (live && live.from === p.from && live.key === p.key ? " is-live" : ""));
+        li.appendChild(el("b", "", pick(CHOG)[p.key] + (good(p.key) ? " ✓" : "")));
+        li.appendChild(el("span", "", hm(p.from) + " – " + hm(p.to)));
+        ul.appendChild(li);
+      });
+      col.appendChild(ul);
+      two_.appendChild(col);
+    });
+    d.appendChild(two_);
+    d.appendChild(el("p", "cal-note", w("chogKey")));
+    return d;
+  }
+
+  function dayMessage() {
+    var x = data.days[index(month, chosen)], e = event(month, chosen), out = [];
+    out.push("*" + num(chosen) + " " + pick(MON)[month] + " " + num(YEAR) + ", " + pick(DAY)[new Date(YEAR, month, chosen).getDay()] + "*");
+    if (e) out.push("*" + e.name + "*");
+    out.push(masOf(x) + " " + tithiFull(x[0]) + (x[2] ? ", " + until(x[2]) : ""));
+    out.push(w("rise") + " " + hm(x[4]) + " · " + w("set") + " " + hm(x[5]));
+    return out.join("\n") + "\n\n" + SITE;
+  }
+  function monthMessage() {
+    var out = ["*" + pick(MON)[month] + " " + num(YEAR) + ": " + w("list") + "*", ""];
+    for (var d = 1; d <= length(month); d++) {
+      var e = event(month, d);
+      if (e) out.push(num(d) + " " + pick(DAY)[new Date(YEAR, month, d).getDay()] + ": " + e.name);
+    }
+    return out.join("\n") + "\n\n" + SITE;
+  }
+
+  // Home page: today's tithi and the next festival or fast
+  function drawHome(card) {
+    var t = today();
+    card.hidden = !t;
+    if (!t) return;
+    card.textContent = "";
+    var i = index(t.m, t.d), x = data.days[i], e = event(t.m, t.d);
+    card.appendChild(el("p", "day-date", w("today") + " · " + num(t.d) + " " + pick(MON)[t.m] + ", " + pick(DAY)[new Date(YEAR, t.m, t.d).getDay()]));
+    card.appendChild(el("h2", "day-tithi", masOf(x) + " " + tithiFull(x[0])));
+    if (e) card.appendChild(el("p", "day-event", e.name));
+    card.appendChild(el("p", "day-sun", w("rise") + " " + hm(x[4]) + " · " + w("set") + " " + hm(x[5])));
+    for (var k = i + 1; k < data.days.length; k++) {
+      var d = new Date(YEAR, 0, 1 + k), n = event(d.getMonth(), d.getDate());
+      if (!n) continue;
+      var far = k - i === 1 ? w("tomorrow") : num(d.getDate()) + " " + pick(MON)[d.getMonth()] + ", " + pick(DAY)[d.getDay()];
+      var p = el("p", "day-next");
+      p.appendChild(el("span", "", w("nextUp") + " · " + far));
+      p.appendChild(el("b", "", n.name));
+      card.appendChild(p);
+      break;
+    }
+    var a = el("a", "today-link", w("open"));
+    a.href = "calendar.html";
+    card.appendChild(a);
   }
 
   function button(cls, label, text, go) {
@@ -162,7 +269,10 @@
       key.appendChild(button("cal-today", "", w("today"), function () { show(t.m, t.d); }));
     }
     box.appendChild(key);
-    box.appendChild(detail());
+    var info = detail();
+    if (window.makeShareButton) info.appendChild(window.makeShareButton(dayMessage));
+    box.appendChild(info);
+    box.appendChild(choghadiya());
 
     var list = el("ul", "cal-list"), any = false;
     for (d = 1; d <= length(month); d++) {
@@ -178,6 +288,7 @@
     if (any) {
       box.appendChild(el("h2", "cal-list-title", w("list")));
       box.appendChild(list);
+      if (window.makeShareButton) box.appendChild(window.makeShareButton(monthMessage));
     }
     box.appendChild(el("p", "cal-about", w("about")));
   }
@@ -201,8 +312,15 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (!data || !window.SITE_I18N) return;
+    var card = document.getElementById("day-card");
+    if (card) {
+      drawHome(card);
+      new MutationObserver(function () { drawHome(card); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) drawHome(card); });
+    }
     box = document.getElementById("calendar-2027");
-    if (!box || !data || !window.SITE_I18N) return;
+    if (!box) return;
     var t = today(), last = t && t.m + "-" + t.d;
     show(t ? t.m : 0, t ? t.d : 1);
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -210,6 +328,7 @@
     document.addEventListener("visibilitychange", function () {
       var n = today(), key = n && n.m + "-" + n.d;
       if (!document.hidden && key && key !== last) { last = key; show(n.m, n.d); }
+      else if (!document.hidden) draw(); // the choghadiya running now
     });
   });
 })();

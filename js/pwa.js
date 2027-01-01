@@ -16,6 +16,7 @@
     mantras:   { en: "Mantras",   gu: "મંત્રો",      hi: "मंत्र" },
     rishi:     { en: "Sages",     gu: "ઋષિ",        hi: "ऋषि" },
     daily:     { en: "Daily",     gu: "રોજનું",      hi: "रोज़" },
+    aarti:     { en: "Aarti",     gu: "આરતી",       hi: "आरती" },
     calendar:  { en: "Calendar",  gu: "કેલેન્ડર",   hi: "कैलेंडर" },
     asan:      { en: "Asan",      gu: "આસન",        hi: "आसन" },
     upayo:     { en: "Upayo",     gu: "ઉપાય",       hi: "उपाय" },
@@ -47,6 +48,7 @@
     mantras: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>',
     rishi: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M15.2 18.6a4 4 0 0 1 5.8-2.3"/>',
     daily: '<path d="M3 19h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5v3M4.6 7.6l1.8 1.8M19.4 7.6l-1.8 1.8M2.5 15.5h1M20.5 15.5h1"/>',
+    aarti: '<path d="M12 2.8v2.4M6.5 17c1.2-1.4 1.5-3 1.5-5.6a4 4 0 0 1 8 0c0 2.6.3 4.2 1.5 5.6zM4.8 17h14.4M10.4 19.5a1.7 1.7 0 0 0 3.2 0"/>',
     calendar: '<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9h17M8 3v3M16 3v3"/>',
     asan: '<circle cx="12" cy="12" r="2.3"/><path d="M12 3.2c1.9 1.3 2.7 3.5 2 5.6M12 20.8c-1.9-1.3-2.7-3.5-2-5.6M3.2 12c1.3-1.9 3.5-2.7 5.6-2M20.8 12c-1.3 1.9-3.5 2.7-5.6 2"/>',
     upayo: '<path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5 1 1.2 1.1 2h4.6c.1-.8.5-1.5 1.1-2A5.5 5.5 0 0 0 12 3.5z"/>',
@@ -58,6 +60,7 @@
   var TABS = [
     { href: "index.html", key: "home", icon: "home" },
     { href: "mantras.html", key: "mantras", icon: "mantras" },
+    { href: "aarti.html", key: "aarti", icon: "aarti" },
     { href: "rishi-vansh.html", key: "rishi", icon: "rishi" },
     { href: "daily-karvanu.html", key: "daily", icon: "daily" },
     { href: "calendar.html", key: "calendar", icon: "calendar" },

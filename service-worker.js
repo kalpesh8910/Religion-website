@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v56";
+var CACHE = "religion-v57";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
@@ -12,6 +12,7 @@ var CORE = [
   "upayo.html",
   "dharm-vahivato.html",
   "dharm-knowledge.html",
+  "aarti.html",
   "calendar.html",
   "itihas.html",
   "religions.html",
@@ -21,6 +22,7 @@ var CORE = [
   "js/site-data.js",
   "js/mantra-images.js",
   "js/mantra-audio.js",
+  "js/aarti.js",
   "js/calendar-2027.js",
   "js/calendar.js",
   "js/main.js",

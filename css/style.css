@@ -2923,3 +2923,159 @@ html[lang="en"] .cal-tithi.is-full {
     font-size: 0.58rem;
   }
 }
+
+/* ---- Home: today's tithi --------------------------------------------- */
+.day-card {
+  order: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+  padding: 1.2rem 1rem 1.35rem;
+  border-radius: 20px 48px 20px 20px;
+  background: #ffffff;
+  text-align: center;
+}
+.day-card[hidden] {
+  display: none;
+}
+.day-card p {
+  margin: 0;
+  line-height: 1.5;
+}
+.day-card .day-date {
+  color: #1f6b4a;
+  font-weight: 700;
+}
+.day-card .day-tithi {
+  margin: 0.1rem 0;
+  color: var(--accent);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.day-card .day-event {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.day-card .day-next {
+  display: grid;
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 16px;
+  background: #ffe9bd;
+}
+.day-card .day-next b {
+  font-size: 1.15rem;
+}
+@media (min-width: 900px) {
+  .home-page .day-card { grid-column: 1 / -1; grid-row: 3; }
+  .home-page .home-featured-frame:first-child { grid-row: 4 / span 2; }
+  .home-page .jay-girnari { grid-row: 4; }
+  .home-page .home-banner { grid-row: 5; }
+  .home-page .today-mantra { grid-row: 6; }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about { grid-row: 7; }
+}
+
+/* ---- Calendar: choghadiya -------------------------------------------- */
+.cal-chog {
+  margin-top: 0.75rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+.cal-chog summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 0.6rem 1rem;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.cal-chog summary::-webkit-details-marker {
+  display: none;
+}
+.cal-chog summary::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.3rem 0.25rem auto;
+  border: solid var(--accent);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.cal-chog[open] summary::after {
+  margin-bottom: -0.25rem;
+  transform: rotate(225deg);
+}
+.cal-chog summary span {
+  order: 2;
+  flex-basis: 100%;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+.cal-chog summary span.is-good {
+  color: #17583b;
+}
+.cal-chog-halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0 0.6rem;
+}
+.cal-chog h3 {
+  margin: 0 0 0.3rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.cal-chog ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cal-chog li {
+  display: grid;
+  margin-bottom: 4px;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #ffffff;
+  line-height: 1.35;
+}
+.cal-chog li.is-good {
+  background: #d3ecdc;
+}
+.cal-chog li.is-live {
+  border-color: var(--accent);
+}
+.cal-chog .cal-note {
+  margin: 0.2rem 0 0;
+  padding: 0 1rem 0.8rem;
+}
+
+/* ---- Aarti and Chalisa ----------------------------------------------- */
+.aarti .aarti-text {
+  clear: both;
+  text-align: center;
+}
+.aarti .aarti-text p {
+  margin: 0 0 1.1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.aarti .aarti-text h3 {
+  text-align: center;
+}
+.aarti-jump img {
+  width: 3.75rem;
+  height: 3.75rem;
+}

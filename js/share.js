@@ -68,8 +68,7 @@
     setTimeout(function () { el.remove(); }, 4000);
   }
 
-  function send(btn) {
-    var text = messageFor(btn);
+  function send(text) {
     var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (mobile) {
@@ -87,14 +86,19 @@
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
   }
 
-  function makeButton() {
+  // For pages that write their own message (the calendar)
+  window.makeShareButton = function (message) {
+    return makeButton(message);
+  };
+
+  function makeButton(message) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "wa-share";
     b.innerHTML =
       '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 6.5-7 6.5v-4C8 14 5 15.5 3 19c0-6 4-10 11-10z"/></svg><span data-i18n="share_whatsapp"></span>';
     b.lastChild.textContent = t("share_whatsapp");
-    b.addEventListener("click", function () { send(b); });
+    b.addEventListener("click", function () { send(message ? message() : messageFor(b)); });
     return b;
   }
 
