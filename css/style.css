@@ -3200,3 +3200,31 @@ html[lang="en"] .cal-tithi.is-full {
   .home-page .home-featured-frame:last-child,
   .home-page .home-about { grid-row: 8; }
 }
+
+/* ---- Home: the line at the very top ---------------------------------- */
+.invocation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.invocation-mid {
+  grid-column: 2;
+  font-size: 1.125rem;
+}
+.invocation-end {
+  grid-column: 3;
+  justify-self: end;
+  color: #1f6b4a;
+  font-size: 0.95rem;
+}
+@media (max-width: 359px) {
+  .invocation { padding-inline: 0.6rem; }
+  .invocation-mid { font-size: 1rem; }
+  .invocation-end { font-size: 0.8rem; }
+}
