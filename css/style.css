@@ -3155,3 +3155,48 @@ html[lang="en"] .cal-tithi.is-full {
     font-size: 1rem;
   }
 }
+
+/* ---- Home: the day's card is one link, and the mantra of the day sits under the tiles */
+.day-card {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.day-link {
+  position: relative;
+  display: block;
+  padding: 0.85rem 2.4rem 0.9rem;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.day-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid var(--accent);
+  border-width: 3px 3px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.day-card .day-next {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.6rem;
+}
+.day-card .day-next b {
+  font-size: 1.1rem;
+}
+.home-page .today-mantra {
+  order: 0;
+  margin: 0 auto 2rem;
+}
+@media (min-width: 900px) {
+  .home-page .today-mantra { grid-row: 4; }
+  .home-page .rishi-slider { grid-row: 5; }
+  .home-page .home-featured-frame:first-child { grid-row: 6 / span 2; }
+  .home-page .jay-girnari { grid-row: 6; }
+  .home-page .home-banner { grid-row: 7; }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about { grid-row: 8; }
+}

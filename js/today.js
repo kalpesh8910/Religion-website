@@ -37,8 +37,8 @@
     var x = ((rishi ? d.rishiVansh : d.mantras) || []).filter(function (m) { return m.id === id; })[0];
     if (!x) return null;
     return rishi
-      ? { title: x.name, title_gu: x.name_gu, text: x.details, text_gu: x.details_gu, url: "rishi-vansh.html#" + id }
-      : { title: x.title, title_gu: x.title_gu, text: x.text, text_gu: x.text_gu, url: "mantras.html#" + id };
+      ? { title: x.name, title_gu: x.name_gu, title_hi: x.name_hi, text: x.details, text_gu: x.details_gu, url: "rishi-vansh.html#" + id }
+      : { title: x.title, title_gu: x.title_gu, title_hi: x.title_hi, text: x.text, text_gu: x.text_gu, url: "mantras.html#" + id };
   }
 
   function pick() {
@@ -54,7 +54,7 @@
     if (!box || !m) return;
     var gu = window.SITE_I18N.getLang() === "gu";
     box.querySelector(".today-label").textContent = t("today_mantra") + " · " + DAYS[window.SITE_I18N.getLang()][new Date().getDay()];
-    box.querySelector(".today-title").textContent = (gu && m.title_gu) || m.title;
+    box.querySelector(".today-title").textContent = m["title_" + window.SITE_I18N.getLang()] || m.title;
     var p = box.querySelector(".today-text");
     p.textContent = (gu && m.text_gu) || m.text || m.text_gu;
     p.lang = gu && m.text_gu ? "gu" : "sa";

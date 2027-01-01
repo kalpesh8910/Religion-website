@@ -45,7 +45,6 @@
     chogKey: { gu: "✓ શુભ ચોઘડિયાં", hi: "✓ शुभ चौघड़िया", en: "✓ good choghadiya" },
     nextUp: { gu: "હવે પછી", hi: "आगे", en: "Coming up" },
     tomorrow: { gu: "કાલે", hi: "कल", en: "tomorrow" },
-    open: { gu: "આખું કેલેન્ડર જુઓ", hi: "पूरा कैलेंडर देखें", en: "Open the calendar" },
     list: { gu: "મહિનાના તહેવાર અને વ્રત", hi: "महीने के त्योहार और व्रत", en: "Festivals and fasts this month" },
     about: {
       gu: "તિથિ અને ચોઘડિયાં અમદાવાદના સમય મુજબ છે. રજા ગુજરાત સરકારની યાદી મુજબ છે. ઉપવાસ અને મુહૂર્ત માટે તમારા સંપ્રદાય કે પંડિતજીને પૂછી લેવું.",
@@ -178,11 +177,14 @@
     card.hidden = !t;
     if (!t) return;
     card.textContent = "";
+    var link = el("a", "day-link");
+    link.href = "calendar.html";
+    card.appendChild(link);
     var i = index(t.m, t.d), x = data.days[i], e = event(t.m, t.d);
-    card.appendChild(el("p", "day-date", w("today") + " · " + num(t.d) + " " + pick(MON)[t.m] + ", " + pick(DAY)[new Date(YEAR, t.m, t.d).getDay()]));
-    card.appendChild(el("h2", "day-tithi", masOf(x) + " " + tithiFull(x[0])));
-    if (e) card.appendChild(el("p", "day-event", e.name));
-    card.appendChild(el("p", "day-sun", w("rise") + " " + hm(x[4]) + " · " + w("set") + " " + hm(x[5])));
+    link.appendChild(el("p", "day-date", w("today") + " · " + num(t.d) + " " + pick(MON)[t.m] + ", " + pick(DAY)[new Date(YEAR, t.m, t.d).getDay()]));
+    link.appendChild(el("h2", "day-tithi", masOf(x) + " " + tithiFull(x[0])));
+    if (e) link.appendChild(el("p", "day-event", e.name));
+    link.appendChild(el("p", "day-sun", w("rise") + " " + hm(x[4]) + " · " + w("set") + " " + hm(x[5])));
     for (var k = i + 1; k < data.days.length; k++) {
       var d = new Date(YEAR, 0, 1 + k), n = event(d.getMonth(), d.getDate());
       if (!n) continue;
@@ -190,12 +192,9 @@
       var p = el("p", "day-next");
       p.appendChild(el("span", "", w("nextUp") + " · " + far));
       p.appendChild(el("b", "", n.name));
-      card.appendChild(p);
+      link.appendChild(p);
       break;
     }
-    var a = el("a", "today-link", w("open"));
-    a.href = "calendar.html";
-    card.appendChild(a);
   }
 
   function button(cls, label, text, go) {

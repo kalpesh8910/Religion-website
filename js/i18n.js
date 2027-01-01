@@ -132,6 +132,14 @@
       home_featured_alt:
         "Young Lord Shiva playing the pungi flute, surrounded by cobras, with Om on the forehead and crescent moon in his hair",
       home_saptarishi_title: "The Seven Sages",
+      home_girnari: "Jay Girnari 🙏",
+      home_ganesh: "Om Shri Ganeshaya Namah",
+      home_welcome: "Welcome to the sacred world of mantras",
+      home_sub: "A mantra is more than words. It is a sacred path to peace of mind, strength of spirit and union with God.",
+      home_chant: "॥ Har Har Mahadev ॥",
+      home_about: "About us",
+      home_about_sub: "A new beginning in spirituality",
+      home_about_text: "Our website aims to bring the sacred mantras, stotras and knowledge of Sanatan Dharma to everyone in a simple way.",
       home_saptarishi_pause: "Pause slides",
       home_featured_waghanath_alt:
         "Sant Shri Waghanath Bapu — devotional poster with Gujarati text",
@@ -907,6 +915,14 @@
       home_featured_alt:
         "યુવા ભગવાન શિવ પુંગી વાગે છે, નાગો વચ્ચે, કપાળ પર ૐ અને વાળમાં ચંદ્ર",
       home_saptarishi_title: "સપ્તઋષિ",
+      home_girnari: "જય ગિરનારી 🙏",
+      home_ganesh: "ૐ શ્રી ગણેશાય નમઃ",
+      home_welcome: "મંત્રોના પવિત્ર વિશ્વમાં આપનું સ્વાગત છે",
+      home_sub: "મંત્ર એ માત્ર શબ્દ નથી, પરંતુ મનની શાંતિ, આત્માની શક્તિ અને ઈશ્વર સાથે જોડાવાનો પવિત્ર માર્ગ છે.",
+      home_chant: "॥ હર હર મહાદેવ ॥",
+      home_about: "અમારા વિશે",
+      home_about_sub: "આધ્યાત્મિકતાની એક નવી શરૂઆત",
+      home_about_text: "અમારી વેબસાઇટનો ઉદ્દેશ્ય દરેક વ્યક્તિ સુધી સનાતન ધર્મના પવિત્ર મંત્રો, સ્તોત્રો અને ધાર્મિક જ્ઞાનને સરળતાથી પહોંચાડવાનો છે.",
       home_saptarishi_pause: "સ્લાઇડ રોકો",
       home_featured_waghanath_alt:
         "સંત શ્રી વાઘનાથ બાપુ — ભક્તિ પોસ્ટર, ગુજરાતી લખાણ સાથે",
@@ -1680,6 +1696,14 @@
       home_featured_alt:
         "युवा भगवान शिव पुंगी बजाते हुए, नागों के बीच, माथे पर ॐ और बालों में चंद्रमा",
       home_saptarishi_title: "सप्तर्षि",
+      home_girnari: "जय गिरनारी 🙏",
+      home_ganesh: "ॐ श्री गणेशाय नमः",
+      home_welcome: "मंत्रों के पवित्र संसार में आपका स्वागत है",
+      home_sub: "मंत्र केवल शब्द नहीं, मन की शांति, आत्मा की शक्ति और ईश्वर से जुड़ने का पवित्र मार्ग है।",
+      home_chant: "॥ हर हर महादेव ॥",
+      home_about: "हमारे बारे में",
+      home_about_sub: "आध्यात्मिकता की एक नई शुरुआत",
+      home_about_text: "हमारी वेबसाइट का उद्देश्य सनातन धर्म के पवित्र मंत्र, स्तोत्र और धार्मिक ज्ञान को सरलता से हर व्यक्ति तक पहुँचाना है।",
       home_saptarishi_pause: "स्लाइड रोकें",
       home_featured_waghanath_alt:
         "संत श्री वाघनाथ बापू — भक्ति पोस्टर, गुजराती लेख के साथ",
