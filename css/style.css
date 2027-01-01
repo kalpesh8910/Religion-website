@@ -2510,3 +2510,61 @@ label[for="filter-mantra-language"] {
   .home-page .home-featured-frame:last-child,
   .home-page .home-about { grid-row: 6; }
 }
+
+/* ---- Mantras: a picture beside each name ----------------------------- */
+#mantra-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+}
+#mantra-list .mantra-list-link {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 1rem;
+  row-gap: 0.2rem;
+  min-height: 0;
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  text-align: left;
+  border-radius: 60px 20px 20px 60px;
+}
+#mantra-list .mantra-list-img,
+#mantra-list .mantra-list-link::before {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: center;
+}
+#mantra-list .has-img::before {
+  content: none;
+}
+.mantra-list-img {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+#mantra-list .mantra-list-title {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+}
+#mantra-list .mantra-list-meta {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
+.mantra-detail-img {
+  float: right;
+  width: clamp(6.5rem, 30vw, 9rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 0 0.75rem 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.mantra-detail-card .wa-share,
+.mantra-detail-card .mantra-bilingual {
+  clear: both;
+}

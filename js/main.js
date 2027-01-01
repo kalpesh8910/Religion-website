@@ -261,6 +261,19 @@
     return "sa";
   }
 
+  function mantraImage(slug, className) {
+    var src = (window.SITE_MANTRA_IMAGES || {})[slug];
+    if (!src) return null;
+    var img = document.createElement("img");
+    img.className = className;
+    img.alt = "";
+    img.width = 120;
+    img.height = 120;
+    img.decoding = "async";
+    img.src = src;
+    return img;
+  }
+
   function buildMantraDetailHtml(m, L) {
     var title = pickLocalized(m, "title", L) || I().t("untitled");
     var rel = pickLocalized(m, "religion", L);
@@ -585,6 +598,8 @@
       detailPanel.hidden = false;
 
       detailContent.innerHTML = buildMantraDetailHtml(m, L);
+      var pic = mantraImage(maps.indexToSlug[mantras.indexOf(m)], "mantra-detail-img");
+      if (pic) detailContent.insertBefore(pic, detailContent.firstChild);
       var title = pickLocalized(m, "title", L) || I().t("untitled");
       document.title = title + I().t("doc_title_mantra_detail_suffix");
       if (backBtn) backBtn.focus();
@@ -694,6 +709,12 @@
         a.className = "mantra-list-link";
         a.href = "#" + encodeURIComponent(slug);
         a.setAttribute("aria-label", I().t("open_mantra_prefix") + displayTitle);
+
+        var pic = mantraImage(slug, "mantra-list-img");
+        if (pic) {
+          a.classList.add("has-img");
+          a.appendChild(pic);
+        }
 
         var titleSpan = document.createElement("span");
         titleSpan.className = "mantra-list-title";
