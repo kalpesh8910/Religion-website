@@ -3079,3 +3079,92 @@ html[lang="en"] .cal-tithi.is-full {
   width: 3.75rem;
   height: 3.75rem;
 }
+
+/* ---- Bottom bar: four tabs and "More" -------------------------------- */
+.app-tabbar .app-tab,
+body:not(.lang-gu):not(.lang-hi) .app-tabbar .app-tab {
+  flex: 1 1 0;
+  padding-inline: 0.2rem;
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.app-tabbar .app-tab svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+button.app-tab {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.app-tab.is-here {
+  background: var(--accent);
+  color: #ffffff;
+}
+.more-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 85vh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: #ffffff;
+  color: var(--text);
+}
+.more-sheet::backdrop {
+  background: rgba(43, 10, 26, 0.5);
+}
+.more-sheet-in {
+  padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+.more-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.more-sheet-head h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+.more-sheet-close {
+  min-height: 46px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 23px;
+  background: var(--accent-soft-deep);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.more-tile {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  min-height: 6rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.1rem;
+  text-align: center;
+  text-decoration: none;
+}
+.more-tile svg {
+  width: 2rem;
+  height: 2rem;
+}
+.more-tile[aria-current="page"] {
+  background: var(--accent);
+  color: #ffffff;
+}

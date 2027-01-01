@@ -22,6 +22,9 @@
     upayo:     { en: "Upayo",     gu: "ઉપાય",       hi: "उपाय" },
     vahivato:  { en: "Vahivato",  gu: "વહીવટ",       hi: "वहीवट" },
     knowledge: { en: "Knowledge", gu: "જ્ઞાન",       hi: "ज्ञान" },
+    more:      { en: "More",      gu: "વધુ",        hi: "और" },
+    more_title: { en: "More pages", gu: "બીજા વિભાગ", hi: "अन्य विभाग" },
+    close:     { en: "Close",     gu: "બંધ કરો",     hi: "बंद करें" },
     itihas:    { en: "History",   gu: "ઇતિહાસ",      hi: "इतिहास" },
     profile:   { en: "Profile",   gu: "પ્રોફાઇલ",    hi: "प्रोफ़ाइल" },
     install:   { en: "Install app", gu: "એપ ઇન્સ્ટોલ કરો", hi: "ऐप इंस्टॉल करें" },
@@ -54,21 +57,25 @@
     upayo: '<path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5 1 1.2 1.1 2h4.6c.1-.8.5-1.5 1.1-2A5.5 5.5 0 0 0 12 3.5z"/>',
     vahivato: '<path d="M12 3c1.6 2 2.4 3.6 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.4.8-3 2.4-5z"/><path d="M5 14h14l-1.5 4.5a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-1.9-1.5z"/><path d="M12 10.4V14"/>',
     knowledge: '<path d="m12 3 2.2 4.6L19 9l-3.6 3.2L16.4 17 12 14.6 7.6 17l1-4.8L5 9l4.8-1.4z"/>',
+    more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
     itihas: '<path d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v11M7 4a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V6"/><path d="M5 17H3v1a2 2 0 0 0 2 2h6M11.5 9h2M11.5 13h2"/>',
     profile: '<circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>'
   };
+  // Four main tabs stay in the bar; "More" opens the rest, so a new page only needs a line in MORE
   var TABS = [
     { href: "index.html", key: "home", icon: "home" },
     { href: "mantras.html", key: "mantras", icon: "mantras" },
     { href: "aarti.html", key: "aarti", icon: "aarti" },
-    { href: "rishi-vansh.html", key: "rishi", icon: "rishi" },
+    { href: "calendar.html", key: "calendar", icon: "calendar" }
+  ];
+  var MORE = [
     { href: "daily-karvanu.html", key: "daily", icon: "daily" },
-    { href: "calendar.html", key: "calendar", icon: "calendar" },
-    { href: "asan-fulo.html", key: "asan", icon: "asan" },
-    { href: "upayo.html", key: "upayo", icon: "upayo" },
-    { href: "dharm-vahivato.html", key: "vahivato", icon: "vahivato" },
+    { href: "rishi-vansh.html", key: "rishi", icon: "rishi" },
     { href: "dharm-knowledge.html", key: "knowledge", icon: "knowledge" },
-    { href: "itihas.html", key: "itihas", icon: "itihas" }
+    { href: "itihas.html", key: "itihas", icon: "itihas" },
+    { href: "dharm-vahivato.html", key: "vahivato", icon: "vahivato" },
+    { href: "upayo.html", key: "upayo", icon: "upayo" },
+    { href: "asan-fulo.html", key: "asan", icon: "asan" }
   ];
 
   function currentFile() {
@@ -82,19 +89,36 @@
     var nav = document.createElement("nav");
     nav.className = "app-tabbar";
     nav.setAttribute("aria-label", "App");
-    var html = "";
-    TABS.forEach(function (t) {
-      var active = (t.href.replace(/\.html$/, "") === cur) ? ' aria-current="page"' : "";
-      html +=
-        '<a class="app-tab" href="' + t.href + '"' + active + '>' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    function isHere(t) { return t.href.replace(/\.html$/, "") === cur; }
+    function inside(t) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         ICON[t.icon] + "</svg>" +
-        '<span class="app-tab-label" data-tabkey="' + t.key + '">' + L(t.key) + "</span>" +
-        "</a>";
-    });
+        '<span class="app-tab-label" data-tabkey="' + t.key + '">' + L(t.key) + "</span>";
+    }
+    function link(cls, t) {
+      return '<a class="' + cls + '" href="' + t.href + '"' + (isHere(t) ? ' aria-current="page"' : "") + ">" + inside(t) + "</a>";
+    }
+    var html = TABS.map(function (t) { return link("app-tab", t); }).join("") +
+      '<button type="button" class="app-tab' + (MORE.some(isHere) ? " is-here" : "") + '" id="app-more" aria-haspopup="dialog" aria-expanded="false">' +
+      inside({ key: "more", icon: "more" }) + "</button>";
     nav.innerHTML = html;
     document.body.appendChild(nav);
     document.body.classList.add("has-tabbar");
+
+    var sheet = document.createElement("dialog");
+    sheet.className = "more-sheet";
+    sheet.setAttribute("aria-labelledby", "more-sheet-title");
+    sheet.innerHTML = '<div class="more-sheet-in"><div class="more-sheet-head"><h2 id="more-sheet-title" class="app-tab-label" data-tabkey="more_title">' + L("more_title") + "</h2>" +
+      '<button type="button" class="more-sheet-close"><span class="app-tab-label" data-tabkey="close">' + L("close") + "</span></button></div>" +
+      '<div class="more-grid">' + MORE.map(function (t) { return link("more-tile", t); }).join("") + "</div></div>";
+    document.body.appendChild(sheet);
+    var more = nav.querySelector("#app-more");
+    more.addEventListener("click", function () { sheet.showModal(); more.setAttribute("aria-expanded", "true"); });
+    sheet.addEventListener("close", function () { more.setAttribute("aria-expanded", "false"); });
+    // The close button, or a tap outside the sheet
+    sheet.addEventListener("click", function (e) {
+      if (e.target === sheet || e.target.closest(".more-sheet-close")) sheet.close();
+    });
 
     /* Explicit "more tabs" chevron — tap to scroll the bar. */
     var cue = document.createElement("button");
