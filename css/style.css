@@ -3079,3 +3079,79 @@ html[lang="en"] .cal-tithi.is-full {
   width: 3.75rem;
   height: 3.75rem;
 }
+
+/* ---- Sections: picture tiles on home, one button elsewhere ------------ */
+.home-tiles {
+  order: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  scroll-margin-top: 1rem;
+}
+.home-tiles a {
+  padding: 0.8rem 0.2rem 0.75rem;
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+.home-tiles a:last-child:nth-child(3n + 1) {
+  grid-column: 2;
+}
+.home-tiles img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 0.4rem;
+  border-radius: 50%;
+}
+@media (min-width: 900px) {
+  .home-page .day-card { grid-row: 2; }
+  .home-page .home-tiles {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 52rem;
+  }
+  .home-tiles a:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .home-page .rishi-slider { grid-row: 4; }
+  .home-page .home-featured-frame:first-child { grid-row: 5 / span 2; }
+  .home-page .jay-girnari { grid-row: 5; }
+  .home-page .home-banner { grid-row: 6; }
+  .home-page .today-mantra { grid-row: 7; }
+  .home-page .home-featured-frame:last-child,
+  .home-page .home-about { grid-row: 8; }
+}
+.all-sections {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 52px;
+  margin: 0 auto;
+  border-radius: 26px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+@media (max-width: 1100px) {
+  .app-tabbar:has(.all-sections) {
+    padding-inline: 1rem;
+  }
+}
+@media (max-width: 359px) {
+  .home-tiles a {
+    font-size: 1rem;
+  }
+}

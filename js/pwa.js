@@ -12,6 +12,7 @@
 
   /* ---- 2. Localized labels (own small map; no edits to i18n.js) --------- */
   var LABELS = {
+    all:       { en: "All sections", gu: "બધા વિભાગ", hi: "सभी विभाग" },
     home:      { en: "Home",      gu: "હોમ",        hi: "होम" },
     mantras:   { en: "Mantras",   gu: "મંત્રો",      hi: "मंत्र" },
     rishi:     { en: "Sages",     gu: "ઋષિ",        hi: "ऋषि" },
@@ -42,33 +43,23 @@
     return row[lang()] || row.en || key;
   }
 
-  /* ---- 3. Bottom tab bar ------------------------------------------------ */
+  /* ---- 3. Sections: tiles on the home page, a way back elsewhere -------- */
   var ICON = {
-    home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>',
-    mantras: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>',
-    rishi: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17.5" cy="9.5" r="2.2"/><path d="M15.2 18.6a4 4 0 0 1 5.8-2.3"/>',
-    daily: '<path d="M3 19h18M6.5 15.5a5.5 5.5 0 0 1 11 0M12 3.5v3M4.6 7.6l1.8 1.8M19.4 7.6l-1.8 1.8M2.5 15.5h1M20.5 15.5h1"/>',
-    aarti: '<path d="M12 2.8v2.4M6.5 17c1.2-1.4 1.5-3 1.5-5.6a4 4 0 0 1 8 0c0 2.6.3 4.2 1.5 5.6zM4.8 17h14.4M10.4 19.5a1.7 1.7 0 0 0 3.2 0"/>',
-    calendar: '<rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9h17M8 3v3M16 3v3"/>',
-    asan: '<circle cx="12" cy="12" r="2.3"/><path d="M12 3.2c1.9 1.3 2.7 3.5 2 5.6M12 20.8c-1.9-1.3-2.7-3.5-2-5.6M3.2 12c1.3-1.9 3.5-2.7 5.6-2M20.8 12c-1.3 1.9-3.5 2.7-5.6 2"/>',
-    upayo: '<path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a5.5 5.5 0 0 0-3.4 9.8c.6.5 1 1.2 1.1 2h4.6c.1-.8.5-1.5 1.1-2A5.5 5.5 0 0 0 12 3.5z"/>',
-    vahivato: '<path d="M12 3c1.6 2 2.4 3.6 2.4 5a2.4 2.4 0 0 1-4.8 0c0-1.4.8-3 2.4-5z"/><path d="M5 14h14l-1.5 4.5a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-1.9-1.5z"/><path d="M12 10.4V14"/>',
-    knowledge: '<path d="m12 3 2.2 4.6L19 9l-3.6 3.2L16.4 17 12 14.6 7.6 17l1-4.8L5 9l4.8-1.4z"/>',
-    itihas: '<path d="M7 4h11a2 2 0 0 1 2 2v1h-4M7 4a2 2 0 0 0-2 2v11M7 4a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2V6"/><path d="M5 17H3v1a2 2 0 0 0 2 2h6M11.5 9h2M11.5 13h2"/>',
-    profile: '<circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/>'
+    all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
   };
-  var TABS = [
-    { href: "index.html", key: "home", icon: "home" },
-    { href: "mantras.html", key: "mantras", icon: "mantras" },
-    { href: "aarti.html", key: "aarti", icon: "aarti" },
-    { href: "rishi-vansh.html", key: "rishi", icon: "rishi" },
-    { href: "daily-karvanu.html", key: "daily", icon: "daily" },
-    { href: "calendar.html", key: "calendar", icon: "calendar" },
-    { href: "asan-fulo.html", key: "asan", icon: "asan" },
-    { href: "upayo.html", key: "upayo", icon: "upayo" },
-    { href: "dharm-vahivato.html", key: "vahivato", icon: "vahivato" },
-    { href: "dharm-knowledge.html", key: "knowledge", icon: "knowledge" },
-    { href: "itihas.html", key: "itihas", icon: "itihas" }
+  // Every section, as picture tiles on the home page. A new page only needs a line here
+  // (and its name in LABELS).
+  var SECTIONS = [
+    { href: "mantras.html", key: "mantras", img: "mantra/shiv-no-mantra" },
+    { href: "aarti.html", key: "aarti", img: "mantra/deep-jyoti-mantra" },
+    { href: "calendar.html", key: "calendar", img: "mantra/surya-mantra" },
+    { href: "daily-karvanu.html", key: "daily", img: "mantra/karadarshan-mantra" },
+    { href: "rishi-vansh.html", key: "rishi", img: "rishi/durvasa-rishi" },
+    { href: "dharm-knowledge.html", key: "knowledge", img: "mantra/saraswati-dhyana-mantra" },
+    { href: "itihas.html", key: "itihas", img: "itihas/harsiddhi" },
+    { href: "dharm-vahivato.html", key: "vahivato", img: "mantra/swastik-mangalam-mantra" },
+    { href: "upayo.html", key: "upayo", img: "mantra/tulsi-mantra-shiv-sakhi" },
+    { href: "asan-fulo.html", key: "asan", img: "mantra/asan-gananayaka-mantra" }
   ];
 
   function currentFile() {
@@ -76,52 +67,27 @@
     return f || "index";
   }
 
-  function buildTabBar() {
-    if (document.querySelector(".app-tabbar")) return;
-    var cur = currentFile();
+  function label(key) {
+    return '<span class="app-tab-label" data-tabkey="' + key + '">' + L(key) + "</span>";
+  }
+
+  /* Home: the tiles. Every other page: one button at the bottom that leads back to them. */
+  function buildNavigation() {
+    var tiles = document.getElementById("vibhag");
+    if (tiles) {
+      tiles.innerHTML = SECTIONS.map(function (s) {
+        return '<a href="' + s.href + '"><img src="images/' + s.img + '.svg" alt="" width="120" height="120" decoding="async">' + label(s.key) + "</a>";
+      }).join("");
+      if (location.hash === "#vibhag") tiles.scrollIntoView({ behavior: "instant" });
+      return;
+    }
+    if (currentFile() === "index" || document.querySelector(".app-tabbar")) return;
     var nav = document.createElement("nav");
     nav.className = "app-tabbar";
     nav.setAttribute("aria-label", "App");
-    var html = "";
-    TABS.forEach(function (t) {
-      var active = (t.href.replace(/\.html$/, "") === cur) ? ' aria-current="page"' : "";
-      html +=
-        '<a class="app-tab" href="' + t.href + '"' + active + '>' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        ICON[t.icon] + "</svg>" +
-        '<span class="app-tab-label" data-tabkey="' + t.key + '">' + L(t.key) + "</span>" +
-        "</a>";
-    });
-    nav.innerHTML = html;
+    nav.innerHTML = '<a class="all-sections" href="index.html#vibhag"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON.all + "</svg>" + label("all") + "</a>";
     document.body.appendChild(nav);
     document.body.classList.add("has-tabbar");
-
-    /* Explicit "more tabs" chevron — tap to scroll the bar. */
-    var cue = document.createElement("button");
-    cue.type = "button";
-    cue.className = "tabbar-scroll-cue";
-    cue.setAttribute("aria-label", "Show more tabs");
-    cue.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-    cue.addEventListener("click", function () {
-      nav.scrollBy({ left: Math.round(nav.clientWidth * 0.7), behavior: "smooth" });
-    });
-    document.body.appendChild(cue);
-
-    nav.addEventListener("scroll", updateTabScrollHint, { passive: true });
-    window.addEventListener("resize", updateTabScrollHint);
-    requestAnimationFrame(updateTabScrollHint);
-  }
-
-  /* Fade + chevron on whichever edge has more tabs off-screen. */
-  function updateTabScrollHint() {
-    var bar = document.querySelector(".app-tabbar");
-    if (!bar) return;
-    var max = bar.scrollWidth - bar.clientWidth;
-    var moreRight = bar.scrollLeft < max - 2;
-    bar.classList.toggle("tabbar-more-left", bar.scrollLeft > 2);
-    bar.classList.toggle("tabbar-more-right", moreRight);
-    var cue = document.querySelector(".tabbar-scroll-cue");
-    if (cue) cue.classList.toggle("is-visible", moreRight);
   }
 
   function refreshTabLabels() {
@@ -134,7 +100,6 @@
     if (h) h.textContent = L("install_hint");
     var l = document.getElementById("pwa-install-later");
     if (l) l.textContent = L("later");
-    requestAnimationFrame(updateTabScrollHint);
   }
 
   /* ---- 4. Install prompt (Add to Home Screen) -------------------------- */
@@ -193,7 +158,7 @@
 
   /* ---- 5. Boot --------------------------------------------------------- */
   function boot() {
-    buildTabBar();
+    buildNavigation();
     var sel = document.getElementById("site-lang");
     if (sel) sel.addEventListener("change", function () { setTimeout(refreshTabLabels, 0); });
     if (deferredPrompt) maybeShowInstall();
