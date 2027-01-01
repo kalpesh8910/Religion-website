@@ -3242,3 +3242,157 @@ html[lang="en"] .cal-tithi.is-full {
 .home-page {
   padding-top: 0.5rem;
 }
+
+/* ---- Greeting cards -------------------------------------------------- */
+.card-maker {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  scroll-margin-top: 1rem;
+}
+.card-maker canvas {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: #ffffff;
+}
+.card-form {
+  display: grid;
+  gap: 0.5rem;
+}
+.card-form label {
+  font-weight: 700;
+}
+.card-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+.card-form p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.card-form .wa-share,
+.card-form .card-save {
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  margin: 0.4rem 0 0;
+  border-radius: 27px;
+  font-size: 1.2rem;
+}
+.card-form .card-save {
+  border: 0;
+  background: var(--accent-soft-deep);
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card-form button:disabled {
+  opacity: 0.55;
+}
+.card-pick {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+}
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 46%), 1fr));
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+.card-list button {
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  padding: 0 0 0.7rem;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.card-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.card-list img {
+  width: 100%;
+  aspect-ratio: 1080 / 790;
+  margin-bottom: 0.35rem;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.card-list b {
+  padding: 0 0.4rem;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+.card-list span {
+  font-size: 0.95rem;
+}
+.card-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+.card-link img {
+  flex: none;
+  width: 4.2rem;
+  height: 3.1rem;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.day-card .card-link {
+  margin: 0 1rem 0.9rem;
+  background: var(--accent-soft);
+}
+@media (max-width: 899px) {
+  /* two left over in the last row: keep them in the middle */
+  .home-tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .home-tiles a {
+    grid-column: span 2;
+  }
+  .home-tiles a:last-child:nth-child(3n + 1) {
+    grid-column: 3 / span 2;
+  }
+  .home-tiles a:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (min-width: 900px) {
+  .home-page .home-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .card-maker {
+    grid-template-columns: 24rem 1fr;
+    align-items: start;
+    max-width: 52rem;
+  }
+}

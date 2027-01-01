@@ -45,6 +45,7 @@
     chogKey: { gu: "✓ શુભ ચોઘડિયાં", hi: "✓ शुभ चौघड़िया", en: "✓ good choghadiya" },
     nextUp: { gu: "હવે પછી", hi: "आगे", en: "Coming up" },
     tomorrow: { gu: "કાલે", hi: "कल", en: "tomorrow" },
+    card: { gu: "શુભેચ્છા કાર્ડ મોકલો", hi: "शुभकामना कार्ड भेजें", en: "Send a greeting card" },
     list: { gu: "મહિનાના તહેવાર અને વ્રત", hi: "महीने के त्योहार और व्रत", en: "Festivals and fasts this month" },
     about: {
       gu: "તિથિ અને ચોઘડિયાં અમદાવાદના સમય મુજબ છે. રજા ગુજરાત સરકારની યાદી મુજબ છે. ઉપવાસ અને મુહૂર્ત માટે તમારા સંપ્રદાય કે પંડિતજીને પૂછી લેવું.",
@@ -195,6 +196,22 @@
       link.appendChild(p);
       break;
     }
+    for (k = i; k <= i + 2 && k < data.days.length && window.cardFor; k++) {
+      var on = new Date(YEAR, 0, 1 + k), greet = window.cardFor(on.getMonth(), on.getDate(), k === i ? data.days[k][0] : 0);
+      if (!greet) continue;
+      card.appendChild(cardLink(greet, (greet[lang()] || greet.en)[0] + " · " + w("card")));
+      break;
+    }
+  }
+
+  function cardLink(card, text) {
+    var a = el("a", "card-link"), i = new Image();
+    i.src = card.art;
+    i.alt = "";
+    a.href = "shubhechha.html#" + card.id;
+    a.appendChild(i);
+    a.appendChild(el("span", "", text));
+    return a;
   }
 
   function button(cls, label, text, go) {
@@ -270,6 +287,8 @@
     box.appendChild(key);
     var info = detail();
     if (window.makeShareButton) info.appendChild(window.makeShareButton(dayMessage));
+    var greet = window.cardFor && window.cardFor(month, chosen, data.days[index(month, chosen)][0]);
+    if (greet) info.appendChild(cardLink(greet, w("card")));
     box.appendChild(info);
     box.appendChild(choghadiya());
 

@@ -1,0 +1,42 @@
+/* Greeting cards. Each: id, date in 2027 ("" = any day), picture in images/card/,
+   then the name and the wish in Gujarati, Hindi and English. */
+window.SITE_CARDS = [
+  ["suprabhat", "", "girnar", "શુભ સવાર", "ગિરનારી મહારાજની કૃપા તમારા અને તમારા પરિવાર પર સદા રહે.", "शुभ प्रभात", "गिरनारी महाराज की कृपा आप और आपके परिवार पर सदा बनी रहे।", "Good Morning", "May the blessings of Girnari Maharaj always be with you and your family."],
+  ["agiyaras", "", "tulsi", "શુભ અગિયારસ", "ભગવાન વિષ્ણુ અને તુલસી માતા તમારા ઘરમાં સુખ અને શાંતિ રાખે.", "शुभ एकादशी", "भगवान विष्णु और तुलसी माता आपके घर में सुख और शांति बनाए रखें।", "Happy Ekadashi", "May Lord Vishnu and Tulsi Mata keep your home happy and at peace."],
+  ["poonam", "", "poonam", "શુભ પૂનમ", "પૂનમના ચંદ્ર જેવું અજવાળું તમારા જીવનમાં સદા રહે.", "शुभ पूर्णिमा", "पूर्णिमा के चाँद जैसा उजाला आपके जीवन में सदा रहे।", "Happy Poonam", "May your life always shine like the full moon."],
+  ["uttarayan", "01-14", "uttarayan", "શુભ ઉત્તરાયણ", "તમારી ખુશીઓ પતંગની જેમ ઊંચે ઊડે અને જીવનમાં તલ-ગોળ જેવી મીઠાશ રહે.", "शुभ मकर संक्रांति", "आपकी खुशियाँ पतंग की तरह ऊँची उड़ें और जीवन में तिल-गुड़ सी मिठास रहे।", "Happy Uttarayan", "May your joys fly as high as the kites and your days be as sweet as til and gol."],
+  ["prajasattak-din", "01-26", "tiranga", "પ્રજાસત્તાક દિનની શુભેચ્છા", "આપણા દેશની એકતા અને ગૌરવ સદા વધતાં રહે. જય હિન્દ!", "गणतंत्र दिवस की शुभकामनाएँ", "हमारे देश की एकता और गौरव सदा बढ़ते रहें। जय हिन्द!", "Happy Republic Day", "May the unity and pride of our country keep growing. Jai Hind!"],
+  ["vasant-panchami", "02-11", "saraswati", "શુભ વસંત પંચમી", "મા સરસ્વતી તમને વિદ્યા, બુદ્ધિ અને મધુર વાણી આપે.", "शुभ वसंत पंचमी", "माँ सरस्वती आपको विद्या, बुद्धि और मधुर वाणी दें।", "Happy Vasant Panchami", "May Maa Saraswati bless you with learning, wisdom and gentle speech."],
+  ["mahashivratri", "03-06", "shiv", "શુભ મહાશિવરાત્રિ", "ભોળાનાથ તમારાં સર્વ દુઃખ હરે અને મનને શાંતિ આપે. હર હર મહાદેવ!", "शुभ महाशिवरात्रि", "भोलेनाथ आपके सब दुख हरें और मन को शांति दें। हर हर महादेव!", "Happy Maha Shivratri", "May Bholenath take away every sorrow and give you peace. Har Har Mahadev!"],
+  ["holi", "03-22", "holi", "શુભ હોળી અને ધુળેટી", "તમારું જીવન પ્રેમ અને આનંદના રંગોથી ભરાઈ જાય.", "शुभ होली", "आपका जीवन प्रेम और आनंद के रंगों से भर जाए।", "Happy Holi", "May your life be filled with the colours of love and joy."],
+  ["chaitri-navratri", "04-07", "devi", "શુભ ચૈત્રી નવરાત્રિ", "મા અંબા તમારા પરિવારની રક્ષા કરે અને સુખ-સમૃદ્ધિ આપે.", "शुभ चैत्र नवरात्रि", "माँ अंबा आपके परिवार की रक्षा करें और सुख-समृद्धि दें।", "Happy Chaitra Navratri", "May Maa Amba protect your family and bring happiness and plenty."],
+  ["ram-navami", "04-15", "bow", "શુભ રામ નવમી", "પ્રભુ શ્રીરામ તમને સત્ય અને ધર્મના માર્ગે સદા સાથ આપે. જય શ્રી રામ!", "शुभ राम नवमी", "प्रभु श्रीराम सत्य और धर्म के मार्ग पर सदा आपका साथ दें। जय श्री राम!", "Happy Ram Navami", "May Lord Ram walk with you on the path of truth and dharma. Jai Shri Ram!"],
+  ["hanuman-jayanti", "04-20", "hanuman", "શુભ હનુમાન જયંતી", "હનુમાનજી તમને બળ, બુદ્ધિ અને હિંમત આપે. જય બજરંગબલી!", "शुभ हनुमान जयंती", "हनुमानजी आपको बल, बुद्धि और साहस दें। जय बजरंगबली!", "Happy Hanuman Jayanti", "May Hanumanji give you strength, wisdom and courage. Jai Bajrangbali!"],
+  ["akha-trij", "05-09", "kalash", "શુભ અખા ત્રીજ", "તમારાં સુખ, આરોગ્ય અને સમૃદ્ધિ અક્ષય રહે.", "शुभ अक्षय तृतीया", "आपका सुख, स्वास्थ्य और समृद्धि अक्षय रहे।", "Happy Akshaya Tritiya", "May your happiness, health and prosperity never run out."],
+  ["rathyatra", "07-05", "rath", "શુભ અષાઢી બીજ અને રથયાત્રા", "ભગવાન જગન્નાથ તમારા જીવનનો રથ સુખના માર્ગે ચલાવે. જય જગન્નાથ!", "शुभ रथयात्रा", "भगवान जगन्नाथ आपके जीवन का रथ सुख के मार्ग पर चलाएँ। जय जगन्नाथ!", "Happy Rath Yatra", "May Lord Jagannath guide the chariot of your life to happiness. Jai Jagannath!"],
+  ["guru-purnima", "07-18", "guru", "શુભ ગુરુ પૂર્ણિમા", "ગુરુનાં ચરણોમાં વંદન. ગુરુકૃપાથી તમારું જીવન પ્રકાશમય રહે.", "शुभ गुरु पूर्णिमा", "गुरु के चरणों में वंदन। गुरु कृपा से आपका जीवन प्रकाशमय रहे।", "Happy Guru Purnima", "Salutations at the Guru's feet. May the Guru's grace light your life."],
+  ["swatantrata-din", "08-15", "tiranga", "સ્વાતંત્ર્ય દિનની શુભેચ્છા", "દેશ માટે બલિદાન આપનાર સૌ વીરોને વંદન. વંદે માતરમ્!", "स्वतंत्रता दिवस की शुभकामनाएँ", "देश के लिए बलिदान देने वाले सभी वीरों को वंदन। वंदे मातरम्!", "Happy Independence Day", "Salutations to all who gave their lives for the country. Vande Mataram!"],
+  ["raksha-bandhan", "08-17", "rakhi", "શુભ રક્ષાબંધન", "ભાઈ-બહેનનો પ્રેમ અને વિશ્વાસ સદા અતૂટ રહે.", "शुभ रक्षाबंधन", "भाई-बहन का प्रेम और विश्वास सदा अटूट रहे।", "Happy Raksha Bandhan", "May the love and trust of brother and sister never break."],
+  ["janmashtami", "08-25", "krishna", "શુભ જન્માષ્ટમી", "કાનુડાની વાંસળી તમારા ઘરમાં પ્રેમ અને આનંદ ભરી દે. જય શ્રી કૃષ્ણ!", "शुभ जन्माष्टमी", "कान्हा की बाँसुरी आपके घर में प्रेम और आनंद भर दे। जय श्री कृष्ण!", "Happy Janmashtami", "May Kanha's flute fill your home with love and joy. Jai Shri Krishna!"],
+  ["ganesh-chaturthi", "09-04", "ganesh", "શુભ ગણેશ ચતુર્થી", "વિઘ્નહર્તા તમારાં સર્વ કાર્ય નિર્વિઘ્ને પૂરાં કરે. ગણપતિ બાપ્પા મોરયા!", "शुभ गणेश चतुर्थी", "विघ्नहर्ता आपके सब कार्य निर्विघ्न पूरे करें। गणपति बाप्पा मोरया!", "Happy Ganesh Chaturthi", "May the remover of obstacles clear your way. Ganpati Bappa Morya!"],
+  ["navratri", "09-30", "garba", "શુભ નવરાત્રિ", "મા અંબા નવ દિવસ નહીં, બારે માસ તમારા આંગણે બિરાજે. જય માતાજી!", "शुभ नवरात्रि", "माँ अंबा नौ दिन नहीं, बारहों महीने आपके आँगन में विराजें। जय माता दी!", "Happy Navratri", "May Maa Amba stay with you not for nine nights but all year. Jai Mataji!"],
+  ["dashera", "10-09", "bow", "શુભ દશેરા", "સત્યનો વિજય થાય અને તમારા દરેક કામમાં સફળતા મળે.", "शुभ दशहरा", "सत्य की विजय हो और आपके हर काम में सफलता मिले।", "Happy Dussehra", "May truth win and may you succeed in all you do."],
+  ["sharad-poonam", "10-14", "poonam", "શુભ શરદ પૂનમ", "શરદ પૂનમની ચાંદની તમારા જીવનમાં શીતળતા અને આનંદ લાવે.", "शुभ शरद पूर्णिमा", "शरद पूर्णिमा की चाँदनी आपके जीवन में शीतलता और आनंद लाए।", "Happy Sharad Poonam", "May the moonlight of Sharad Poonam bring you calm and joy."],
+  ["dhanteras", "10-27", "kalash", "શુભ ધનતેરસ", "ભગવાન ધન્વંતરિ આરોગ્ય અને મા લક્ષ્મી સમૃદ્ધિ આપે.", "शुभ धनतेरस", "भगवान धन्वंतरि आरोग्य और माँ लक्ष्मी समृद्धि दें।", "Happy Dhanteras", "May Lord Dhanvantari give you health and Maa Lakshmi prosperity."],
+  ["diwali", "10-29", "diwali", "શુભ દિવાળી", "દીવાનો પ્રકાશ તમારા ઘરમાં સુખ, શાંતિ અને સમૃદ્ધિ લાવે.", "शुभ दीपावली", "दीपों का प्रकाश आपके घर में सुख, शांति और समृद्धि लाए।", "Happy Diwali", "May the light of the lamps bring joy, peace and plenty to your home."],
+  ["nutan-varsh", "10-30", "nutan", "નૂતન વર્ષાભિનંદન", "સાલ મુબારક! નવું વર્ષ તમને આરોગ્ય, આનંદ અને પ્રગતિ આપે.", "गुजराती नव वर्ष की शुभकामनाएँ", "नया वर्ष आपको स्वास्थ्य, आनंद और प्रगति दे।", "Happy Gujarati New Year", "Saal Mubarak! May the new year bring you health, joy and progress."],
+  ["bhai-bij", "10-31", "rakhi", "શુભ ભાઈ બીજ", "ભાઈ-બહેનનો સ્નેહ દિવસે દિવસે વધતો રહે.", "शुभ भाई दूज", "भाई-बहन का स्नेह दिन-प्रतिदिन बढ़ता रहे।", "Happy Bhai Bij", "May the affection of brother and sister grow day by day."],
+  ["dev-diwali", "11-14", "diwali", "શુભ દેવ દિવાળી", "દેવોના આશીર્વાદ અને દીવાનું અજવાળું સદા તમારી સાથે રહે.", "शुभ देव दीपावली", "देवों का आशीर्वाद और दीपों का उजाला सदा आपके साथ रहे।", "Happy Dev Diwali", "May the blessings of the gods and the light of the lamps stay with you."],
+  ["datta-jayanti", "12-13", "datta", "શુભ દત્તાત્રેય જયંતી", "ગુરુ દત્તાત્રેયની કૃપા તમારા પર સદા રહે. જય ગિરનારી!", "शुभ दत्तात्रेय जयंती", "गुरु दत्तात्रेय की कृपा आप पर सदा बनी रहे। जय गिरनारी!", "Happy Dattatreya Jayanti", "May Guru Dattatreya's grace always be with you. Jay Girnari!"]
+].map(function (c) {
+  return { id: c[0], date: c[1], art: "images/card/" + c[2] + ".svg", gu: [c[3], c[4]], hi: [c[5], c[6]], en: [c[7], c[8]] };
+});
+/* The card for a day of 2027: month from 0, and the tithi at sunrise */
+window.cardFor = function (month, day, tithi) {
+  var key = (month < 9 ? "0" : "") + (month + 1) + "-" + (day < 10 ? "0" : "") + day;
+  function by(test) { return window.SITE_CARDS.filter(test)[0]; }
+  if (key === "03-23") key = "03-22"; // Dhuleti shares the Holi card
+  return by(function (c) { return c.date === key; }) ||
+    ((tithi === 11 || tithi === 26) ? by(function (c) { return c.id === "agiyaras"; }) :
+      tithi === 15 ? by(function (c) { return c.id === "poonam"; }) : null) || null;
+};
