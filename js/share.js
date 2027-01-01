@@ -30,7 +30,7 @@
 
   function read(el, out) {
     Array.prototype.forEach.call(el.children, function (c) {
-      if (c.matches(".wa-share, h2, .meta")) return;
+      if (c.matches(".wa-share, .mantra-play, .mantra-play-note, h2, .meta")) return;
       if (c.matches(".mantra-bilingual")) { pickBlocks(c).forEach(function (b) { read(b, out); }); return; }
       if (c.matches(".mantra-lang-heading")) return;
       if (c.matches("ul, ol")) {
