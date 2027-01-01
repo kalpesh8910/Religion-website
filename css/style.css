@@ -3228,3 +3228,17 @@ html[lang="en"] .cal-tithi.is-full {
   .invocation-mid { font-size: 1rem; }
   .invocation-end { font-size: 0.8rem; }
 }
+
+/* ---- Home: no name on the page (it stays for screen readers and search) */
+.home-page .home-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home-page {
+  padding-top: 0.5rem;
+}
