@@ -92,6 +92,8 @@
       carousel_aria: "Homepage image gallery",
       home_featured_alt:
         "Young Lord Shiva playing the pungi flute, surrounded by cobras, with Om on the forehead and crescent moon in his hair",
+      home_saptarishi_title: "The Seven Sages",
+      home_saptarishi_pause: "Pause slides",
       home_featured_waghanath_alt:
         "Sant Shri Waghanath Bapu — devotional poster with Gujarati text",
       hero_slide_1_alt: "Lord Brahma banner with mantra Om Brahmane Namah, lotus and four directions",
@@ -826,6 +828,8 @@
       carousel_aria: "મુખપૃષ્ઠ ચિત્ર ગેલેરી",
       home_featured_alt:
         "યુવા ભગવાન શિવ પુંગી વાગે છે, નાગો વચ્ચે, કપાળ પર ૐ અને વાળમાં ચંદ્ર",
+      home_saptarishi_title: "સપ્તઋષિ",
+      home_saptarishi_pause: "સ્લાઇડ રોકો",
       home_featured_waghanath_alt:
         "સંત શ્રી વાઘનાથ બાપુ — ભક્તિ પોસ્ટર, ગુજરાતી લખાણ સાથે",
       hero_slide_1_alt: "ભગવાન બ્રહ્મા — ॐ બ્રહ્મણે નમઃ મંત્ર, કમળ અને ચાર દિશાઓ",
@@ -1558,6 +1562,8 @@
       carousel_aria: "होमपेज छवि गैलरी",
       home_featured_alt:
         "युवा भगवान शिव पुंगी बजाते हुए, नागों के बीच, माथे पर ॐ और बालों में चंद्रमा",
+      home_saptarishi_title: "सप्तर्षि",
+      home_saptarishi_pause: "स्लाइड रोकें",
       home_featured_waghanath_alt:
         "संत श्री वाघनाथ बापू — भक्ति पोस्टर, गुजराती लेख के साथ",
       hero_slide_1_alt: "भगवान ब्रह्मा — ॐ ब्रह्मणे नमः मंत्र, कमल और चार दिशाएं",

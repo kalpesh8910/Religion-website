@@ -2400,3 +2400,103 @@ label[for="filter-mantra-language"] {
   /* middle of the first line */
   top: calc(1.75 * 1.1875rem / 2 - 0.35rem);
 }
+
+/* ---- Home: seven sages slider --------------------------------------- */
+.rishi-slider {
+  order: 3;
+  width: min(68vw, 16rem);
+  margin: 1.5rem 0 0.25rem;
+  text-align: center;
+}
+.rishi-slider-title {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+}
+.rishi-slider-view {
+  position: relative;
+  aspect-ratio: 602 / 790;
+  overflow: hidden;
+  border: 0.4rem solid #ffffff;
+  border-radius: 48px 20px 48px 20px;
+  background: #ffffff;
+  touch-action: pan-y;
+}
+.rishi-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s 0.45s;
+}
+.rishi-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+.rishi-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 42px 14px 0 0;
+}
+.rishi-slide figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  height: 11.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.rishi-slider-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.rishi-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+.rishi-dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #eba6bd;
+}
+.rishi-dots span.is-active {
+  background: var(--accent);
+}
+.rishi-pause {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.rishi-pause svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+  vertical-align: middle;
+}
+.rishi-pause .i-play,
+.rishi-pause[aria-pressed="true"] .i-pause {
+  display: none;
+}
+.rishi-pause[aria-pressed="true"] .i-play {
+  display: inline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rishi-slide,
+  .rishi-slide.is-active {
+    transition: none;
+  }
+}
