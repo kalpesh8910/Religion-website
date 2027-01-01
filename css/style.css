@@ -3396,3 +3396,26 @@ html[lang="en"] .cal-tithi.is-full {
     max-width: 52rem;
   }
 }
+
+.mantra-play-note p {
+  margin: 0;
+}
+.mantra-play-note summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.mantra-play-note ol {
+  margin: 0;
+  padding: 0.8rem 1rem 0.8rem 2.2rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+.mantra-play-note li + li {
+  margin-top: 0.4rem;
+}
