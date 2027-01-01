@@ -1,5 +1,5 @@
 /* Religion & Mantras — service worker (offline-capable app shell) */
-var CACHE = "religion-v44";
+var CACHE = "religion-v45";
 
 /* App shell: everything needed to open the app offline. */
 var CORE = [
@@ -158,6 +158,40 @@ function isHtmlRequest(req) {
     (req.headers.get("accept") || "").indexOf("text/html") !== -1;
 }
 
+/* Ask the site first, so every tab opens with the newest content. Offline, or
+   when the site takes too long, use the saved copy (the new one is still saved). */
+var WAIT = 3000;
+
+function fresh(event, fallback) {
+  var req = event.request;
+  var network = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
+    if (res && res.ok) {
+      var copy = res.clone();
+      event.waitUntil(caches.open(CACHE).then(function (c) { return c.put(req, copy); }).catch(function () {}));
+    }
+    return res;
+  });
+  event.waitUntil(network.catch(function () {}));
+  var saved = function () { return caches.match(req, { cacheName: CACHE }); };
+  var late = new Promise(function (resolve) {
+    setTimeout(function () {
+      saved().then(function (hit) { if (hit) resolve(hit); });
+    }, WAIT);
+  });
+  return Promise.race([network, late]).catch(function () {
+    return saved().then(function (hit) { return hit || (fallback ? fallback() : Response.error()); });
+  });
+}
+
+/* The browser may reuse a script from its own memory for 10 minutes without
+   asking this file. This header makes it ask each time a page opens. */
+function askAgain(res) {
+  if (!res || !res.ok) return res;
+  var headers = new Headers(res.headers);
+  headers.set("Cache-Control", "no-cache");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: headers });
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
@@ -165,27 +199,20 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(req.url);
   var sameOrigin = url.origin === self.location.origin;
 
-  /* Page navigations: network first (fresh content), fall back to the
-     cached page, then to the offline page. */
-  if (isHtmlRequest(req)) {
-    event.respondWith(
-      fetch(req)
-        .then(function (res) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-          return res;
-        })
-        .catch(function () {
-          return caches.match(req).then(function (hit) {
-            return hit || caches.match("offline.html") || caches.match("index.html");
-          });
-        })
-    );
+  /* Pages, and the scripts and styles that hold the mantras and the design. */
+  if (isHtmlRequest(req) && sameOrigin) {
+    event.respondWith(fresh(event, function () {
+      return caches.match("offline.html").then(function (hit) { return hit || caches.match("index.html"); });
+    }));
+    return;
+  }
+  if (sameOrigin && /\.(js|css|webmanifest)$/.test(url.pathname)) {
+    event.respondWith(fresh(event).then(askAgain));
     return;
   }
 
-  /* Static assets (same-origin) + fonts (cross-origin): cache first,
-     and refresh the cache in the background (stale-while-revalidate). */
+  /* Pictures (same-origin) + fonts (cross-origin): saved copy first, and
+     refresh it in the background (stale-while-revalidate). */
   event.respondWith(
     caches.match(req).then(function (hit) {
       var network = fetch(req)
@@ -200,6 +227,4 @@ self.addEventListener("fetch", function (event) {
       return hit || network;
     })
   );
-
-  void sameOrigin;
 });

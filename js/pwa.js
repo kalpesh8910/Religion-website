@@ -6,7 +6,7 @@
   /* ---- 1. Register the service worker ---------------------------------- */
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+      navigator.serviceWorker.register("service-worker.js", { updateViaCache: "none" }).catch(function () {});
     });
   }
 
