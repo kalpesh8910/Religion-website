@@ -1,6 +1,8 @@
-/* Listen button on a mantra page. Only mantras listed here get one.
-   file: a recording, played when there is one (e.g. "audio/shiv-no-mantra.mp3").
-   say:  otherwise the phone's own Hindi voice reads these lines, slowly. */
+/* Listen button on every mantra page. The phone's own Hindi voice reads the
+   mantra text slowly, so a mantra added later gets its audio by itself.
+   Put a mantra here only to change that:
+   file: a recording to play instead (e.g. "audio/shiv-no-mantra.mp3").
+   say:  the lines to speak, when the written text is not read well. */
 window.SITE_MANTRA_AUDIO = {
   "shiv-no-mantra": {
     say: ["ओम् नमः शिवाय", "ओम् नमः शिवाय, हर हर भोले, नमः शिवाय"]
@@ -22,6 +24,7 @@ window.SITE_MANTRA_AUDIO = {
     }
   };
   var PAUSE = 700; // between two lines
+  var LONGEST = 80; // letters spoken in one go
   var ICON =
     '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span></span>';
   var run = 0, now = null; // now = { button, audio }
@@ -46,6 +49,36 @@ window.SITE_MANTRA_AUDIO = {
   function fail(button) {
     stop();
     button.nextSibling.textContent = w("none");
+  }
+
+  // A very long line can be cut off by the phone's voice, so halve it at a space
+  function halve(line) {
+    if (line.length <= LONGEST) return [line];
+    var at = line.lastIndexOf(" ", Math.ceil(line.length / 2));
+    if (at < 1) return [line];
+    return halve(line.slice(0, at)).concat(halve(line.slice(at + 1)));
+  }
+
+  // The written mantra as lines to speak: no headings, lists of names or signs
+  function linesFrom(text) {
+    var out = [];
+    String(text || "")
+      .replace(/[\u0A80-\u0AFF]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x180); }) // Gujarati letters to Devanagari
+      .split(/\n\s*\n/)
+      .forEach(function (part) {
+        if (/^[^\n]*:\s*(\n|$)/.test(part.trim())) return; // "seven rivers:" and its list
+        part.split(/[\n।॥|]+/).forEach(function (line) {
+          if (/^\s*[०-९0-9]+\s*[.)]/.test(line)) return; // "1. name of the mantra"
+          line = line
+            .replace(/ॐ/g, "ओम्")
+            .replace(/:/g, "ः")
+            .replace(/[ऽ()!]/g, "")
+            .replace(/\s+/g, " ")
+            .replace(/^[\s,.]+|[\s,.]+$/g, "");
+          if (line) out = out.concat(halve(line));
+        });
+      });
+    return out;
   }
 
   function hindiVoice() {
@@ -84,7 +117,7 @@ window.SITE_MANTRA_AUDIO = {
       now.audio.onended = function () { if (mine === run) stop(); };
       now.audio.play().catch(function () {
         if (mine !== run) return;
-        if (item.say) { now.audio = null; speak(item.say, button); } else fail(button);
+        if (item.say.length) { now.audio = null; speak(item.say, button); } else fail(button);
       });
       return;
     }
@@ -92,11 +125,12 @@ window.SITE_MANTRA_AUDIO = {
   }
 
   window.stopMantraAudio = stop;
-  window.addMantraAudio = function (slug, card) {
+  window.addMantraAudio = function (slug, card, text) {
     stop();
-    var item = window.SITE_MANTRA_AUDIO[slug];
-    var before = card.querySelector(".mantra-bilingual");
-    if (!item || !before) return;
+    var own = window.SITE_MANTRA_AUDIO[slug] || {};
+    var item = { file: own.file, say: own.say || linesFrom(text) };
+    var before = card.querySelector(".mantra-bilingual, .mantra-text");
+    if (!before || (!item.file && !item.say.length)) return;
     var button = document.createElement("button");
     button.type = "button";
     button.className = "mantra-play";

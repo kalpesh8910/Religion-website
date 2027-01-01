@@ -606,7 +606,7 @@
       detailContent.innerHTML = buildMantraDetailHtml(m, L);
       var pic = listImage(window.SITE_MANTRA_IMAGES, maps.indexToSlug[mantras.indexOf(m)], "mantra-detail-img");
       if (pic) detailContent.insertBefore(pic, detailContent.firstChild);
-      if (window.addMantraAudio) window.addMantraAudio(maps.indexToSlug[mantras.indexOf(m)], detailContent);
+      if (window.addMantraAudio) window.addMantraAudio(maps.indexToSlug[mantras.indexOf(m)], detailContent, mantraHindiBody(m) || mantraGujaratiBody(m));
       var title = pickLocalized(m, "title", L) || I().t("untitled");
       document.title = title + I().t("doc_title_mantra_detail_suffix");
       if (backBtn) backBtn.focus();
