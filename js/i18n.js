@@ -5,6 +5,9 @@
 
   var DICT = {
     en: {
+      nav_calendar: "Calendar",
+      doc_title_calendar: "Calendar 2027 — Religion & Mantras",
+      meta_calendar: "Calendar 2027 with tithi, festivals, Ekadashi and holidays.",
       nav_itihas: "History",
       itihas_h1: "History",
       doc_title_itihas: "History — Religion & Mantras",
@@ -765,6 +768,9 @@
       vishnu_24_avatars_24: "24. Venkateshwar"
     },
     gu: {
+      nav_calendar: "કેલેન્ડર",
+      doc_title_calendar: "કેલેન્ડર ૨૦૨૭ — ધર્મ અને મંત્ર",
+      meta_calendar: "૨૦૨૭નું કેલેન્ડર: તિથિ, તહેવાર, અગિયારસ અને રજા.",
       nav_itihas: "ઇતિહાસ",
       itihas_h1: "ઇતિહાસ",
       doc_title_itihas: "ઇતિહાસ — ધર્મ અને મંત્ર",
@@ -1525,6 +1531,9 @@
       vishnu_24_avatars_24: "૨૪. વૈકતેશ્વર"
     },
     hi: {
+      nav_calendar: "कैलेंडर",
+      doc_title_calendar: "कैलेंडर २०२७ — धर्म और मंत्र",
+      meta_calendar: "२०२७ का कैलेंडर: तिथि, त्योहार, एकादशी और छुट्टियाँ।",
       nav_itihas: "इतिहास",
       itihas_h1: "इतिहास",
       doc_title_itihas: "इतिहास — धर्म और मंत्र",

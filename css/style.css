@@ -2669,7 +2669,7 @@ main .mantra-list .mantra-list-title {
   line-height: 1.6;
 }
 @media (max-width: 480px) {
-  /* nine tabs on one phone row */
+  /* all the tabs on one phone row */
   .app-tab {
     flex: 1 1 auto;
     padding-inline: 0.1rem;
@@ -2722,7 +2722,8 @@ main .mantra-list .mantra-list-title {
   background: var(--surface);
   border-radius: 20px;
 }
-.calendar h2.cal-title {
+.calendar h1.cal-title {
+  font-size: 1.5rem;
   margin: 0 0 0.5rem;
   text-align: center;
   color: var(--accent);
@@ -2863,7 +2864,7 @@ main .mantra-list .mantra-list-title {
   border-radius: 16px;
   background: var(--accent-soft);
 }
-.calendar .cal-detail h3,
+.calendar .cal-detail h2,
 .calendar .cal-list-title {
   margin: 0 0 0.25rem;
   font-size: 1.15rem;
@@ -2915,5 +2916,10 @@ html[lang="en"] .cal-tithi.is-full {
   .cal-tithi,
   html[lang="en"] .cal-tithi.is-full {
     font-size: 0.62rem;
+  }
+}
+@media (max-width: 374px) {
+  body:not(.lang-gu):not(.lang-hi) .app-tab {
+    font-size: 0.58rem;
   }
 }

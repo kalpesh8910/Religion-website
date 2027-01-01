@@ -117,7 +117,7 @@
     var p = el("div", "cal-detail");
     p.setAttribute("aria-live", "polite");
     var head = num(chosen) + " " + pick(MON)[month] + ", " + pick(DAY)[new Date(YEAR, month, chosen).getDay()];
-    p.appendChild(el("h3", "", head + (t && t.m === month && t.d === chosen ? " · " + w("today") : "")));
+    p.appendChild(el("h2", "", head + (t && t.m === month && t.d === chosen ? " · " + w("today") : "")));
     if (e) {
       p.appendChild(el("p", "cal-event", e.name + (e.type === "h" ? " · " + w("holiday") : "")));
       if (e.note) p.appendChild(el("p", "cal-note", e.note));
@@ -130,7 +130,7 @@
 
   function draw() {
     box.textContent = "";
-    box.appendChild(el("h2", "cal-title", w("title") + " " + num(YEAR)));
+    box.appendChild(el("h1", "cal-title", w("title") + " " + num(YEAR)));
 
     var bar = el("div", "cal-bar");
     var prev = button("cal-prev", w("prev"), "‹", function () { turn(-1); });
@@ -176,7 +176,7 @@
       list.appendChild(li);
     }
     if (any) {
-      box.appendChild(el("h3", "cal-list-title", w("list")));
+      box.appendChild(el("h2", "cal-list-title", w("list")));
       box.appendChild(list);
     }
     box.appendChild(el("p", "cal-about", w("about")));
