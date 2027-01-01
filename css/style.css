@@ -2546,13 +2546,8 @@ main .mantra-list .has-img::before {
 }
 main .mantra-list .mantra-list-title {
   grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-}
-main .mantra-list .mantra-list-meta {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: start;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 .mantra-detail-img {
   float: right;
